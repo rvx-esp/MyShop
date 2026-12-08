@@ -614,7 +614,7 @@ export function AbandonedCartsTable({ data: initialData }: AbandonedCartsTablePr
                             onClick={(e) => e.stopPropagation()}
                           >
                             <a
-                              href={`mailto:${cart.userEmail}?subject=You left items in your cart at Input Gears!`}
+                              href={`mailto:${cart.userEmail}?subject=You left items in your cart at GamzKit!`}
                               className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-gray-800 rounded-lg transition-colors"
                               title="Direct Email"
                             >

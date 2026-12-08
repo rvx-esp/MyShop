@@ -63,7 +63,7 @@ export default function GlobalError({
               color: "#4b5563",
             }}
           >
-            Input Gears ran into an unexpected problem. Please reload the page —
+            GamzKit ran into an unexpected problem. Please reload the page —
             if it keeps happening, try again in a few minutes.
           </p>
 

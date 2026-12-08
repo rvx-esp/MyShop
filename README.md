@@ -1,22 +1,22 @@
-# ⚡ Input Gears — Full-Stack E-Commerce (Next.js + Postgres + Stripe)
+# GamzKit — Full-Stack E-Commerce (Next.js + Postgres + Stripe)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-latest-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
 [![Stripe](https://img.shields.io/badge/Stripe-Payments-blueviolet?style=for-the-badge&logo=stripe)](https://stripe.com/)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel)](https://inputgears.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel)](https://gamzkit.vercel.app/)
 
 Production-grade tech-gadget store: server-priced checkout, atomic inventory reservations, idempotent Stripe webhooks, role-based admin suite.
 
-**Live:** [inputgears.vercel.app](https://inputgears.vercel.app/) · **Stack:** Next.js 16 App Router, React 19, Tailwind v4, PostgreSQL + Prisma, Better Auth, Stripe, Zustand, Cloudinary, Upstash Redis, Zod
+**Live:** [gamzkit.vercel.app](https://gamzkit.vercel.app/) · **Stack:** Next.js 16 App Router, React 19, Tailwind v4, PostgreSQL + Prisma, Better Auth, Stripe, Zustand, Cloudinary, Upstash Redis, Zod
 
 ---
 
 ## 📸 Preview
 
 <div align="center">
-  <img src="public/input-gears.webp" alt="Input Gears Homepage" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="public/input-gears.webp" alt="GamzKit Homepage" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
 </div>
 
 ---
@@ -54,7 +54,7 @@ Production-grade tech-gadget store: server-priced checkout, atomic inventory res
 Prereqs: Node.js 18+, a PostgreSQL DB, free Stripe / Cloudinary / Upstash accounts.
 
 ```bash
-git clone https://github.com/justrakibhassan/input-gears.git
+git clone https://github.com/rakibhassanme/input-gears.git
 cd input-gears
 npm install
 cp .env.example .env  # fill keys (see below)

@@ -31,7 +31,7 @@ import { headers } from "next/headers";
 import { UserRole } from "@prisma/client";
 
 export const metadata = {
-  title: "Admin Dashboard — Input Gears",
+  title: "Admin Dashboard — GamzKit",
 };
 
 export default async function AdminDashboardPage() {

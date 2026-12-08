@@ -96,7 +96,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             marginBottom: '16px',
             opacity: 0.8
           }}>
-            {product.brand || 'Input Gears'}
+            {product.brand || 'GamzKit'}
           </div>
           <div
             style={{

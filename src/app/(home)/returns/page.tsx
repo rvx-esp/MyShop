@@ -2,7 +2,7 @@ import { RotateCcw, ShieldAlert, CheckCircle2, Truck, HelpCircle } from "lucide-
 
 export const metadata = {
   title: "Return & Refund Policy",
-  description: "Learn about our 7-day hassle-free return and refund policy at InputGears.",
+  description: "Learn about our 7-day hassle-free return and refund policy at GamzKit.",
 };
 
 export default function ReturnsPage() {
@@ -72,7 +72,7 @@ export default function ReturnsPage() {
               4. How to Request a Return
             </h2>
             <p>
-              To initiate a return request, please contact our support team at <span className="font-bold text-gray-900">support@inputgears.com</span> or submit a request via our Contact Us page with your Order Number and photos/videos of the issue.
+              To initiate a return request, please contact our support team at <span className="font-bold text-gray-900">support@gamzkit.com</span> or submit a request via our Contact Us page with your Order Number and photos/videos of the issue.
             </p>
           </section>
 

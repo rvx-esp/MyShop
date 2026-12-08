@@ -30,7 +30,7 @@ type ViewMode = "grid" | "compact-grid" | "list" | "table";
 const getInitialViewMode = (): ViewMode => {
   if (typeof window === "undefined") return "grid";
   try {
-    const savedMode = localStorage.getItem("input-gears-view-mode");
+    const savedMode = localStorage.getItem("gamzkit-view-mode");
     if (savedMode && ["grid", "compact-grid", "list", "table"].includes(savedMode)) {
       const isMobile = window.innerWidth < 640;
       if (isMobile) {
@@ -87,7 +87,7 @@ const ProductCatalog = memo(({ products, showFilters = true }: ProductCatalogPro
 
   const handleViewModeChange = (mode: ViewMode) => {
     setViewMode(mode);
-    localStorage.setItem("input-gears-view-mode", mode);
+    localStorage.setItem("gamzkit-view-mode", mode);
   };
 
   const hasActiveFilters = Boolean(

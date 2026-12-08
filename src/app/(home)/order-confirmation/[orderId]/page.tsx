@@ -206,7 +206,7 @@ export default async function OrderConfirmationPage(props: PageProps) {
           <div className="hidden print:block border-b-2 border-gray-200 pb-6 mb-6">
             <div className="flex justify-between items-start">
               <div>
-                <h1 className="text-3xl font-black text-indigo-600">Input Gears</h1>
+                <h1 className="text-3xl font-black text-indigo-600">GamzKit</h1>
                 <p className="text-xs text-gray-500 mt-1">Premium Mechanical Keyboards & Gear</p>
               </div>
               <div className="text-right">

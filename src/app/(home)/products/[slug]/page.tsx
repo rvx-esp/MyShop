@@ -59,7 +59,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: safeName,
     description:
-      product.description?.substring(0, 160) || `Buy ${product.name} at Input Gears.`,
+      product.description?.substring(0, 160) || `Buy ${product.name} at GamzKit.`,
     openGraph: {
       title: product.name,
       description: product.description?.substring(0, 160),

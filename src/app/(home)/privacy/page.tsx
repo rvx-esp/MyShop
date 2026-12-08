@@ -3,7 +3,7 @@ import { ShieldCheck, Lock, Eye, FileText, Bell } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Read our privacy policy to understand how InputGears collects, uses, and protects your personal data.",
+  description: "Read our privacy policy to understand how GamzKit collects, uses, and protects your personal data.",
 };
 
 export default function PrivacyPage() {
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto font-medium">
-            Last updated: July 25, 2026. Learn how we handle and protect your information at InputGears.
+            Last updated: July 25, 2026. Learn how we handle and protect your information at GamzKit.
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               1. Information We Collect
             </h2>
             <p>
-              When you browse, create an account, or place an order at InputGears, we collect essential personal information necessary to process your orders and provide a seamless gaming gear experience. This includes:
+              When you browse, create an account, or place an order at GamzKit, we collect essential personal information necessary to process your orders and provide a seamless gaming gear experience. This includes:
             </p>
             <ul className="list-disc pl-6 space-y-1.5 font-medium text-gray-700">
               <li>Full Name, Email Address, Phone Number, and Shipping Address.</li>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
               We treat your data with utmost confidentiality. Your personal information is strictly used for order processing, customer support, shipping updates, and occasional promotional communications if opted-in.
             </p>
             <p>
-              Payments are securely encrypted and processed via accredited gateway providers like Stripe. InputGears does not store or process raw credit/debit card credentials on our servers.
+              Payments are securely encrypted and processed via accredited gateway providers like Stripe. GamzKit does not store or process raw credit/debit card credentials on our servers.
             </p>
           </section>
 
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               4. Your Privacy Rights
             </h2>
             <p>
-              You have full control over your data. You may request to review, edit, or delete your account data at any time by accessing your Account Settings or contacting our support team at <span className="font-bold text-gray-900">privacy@inputgears.com</span>.
+              You have full control over your data. You may request to review, edit, or delete your account data at any time by accessing your Account Settings or contacting our support team at <span className="font-bold text-gray-900">privacy@gamzkit.com</span>.
             </p>
           </section>
 

@@ -6,7 +6,7 @@ interface CompareIconProps extends SVGProps<SVGSVGElement> {
 }
 
 /**
- * ArrowLeftRight compare icon (original Input Gears compare icon).
+ * ArrowLeftRight compare icon (original GamzKit compare icon).
  */
 export function CompareIcon({
   size = 20,

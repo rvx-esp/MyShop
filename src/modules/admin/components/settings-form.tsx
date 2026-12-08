@@ -162,7 +162,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
                   </label>
                   <input
                     type="text"
-                    defaultValue="InputGears"
+                    defaultValue="GamzKit"
                     className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 outline-none transition-all"
                   />
                 </div>
@@ -173,7 +173,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
                     </label>
                     <input
                       type="email"
-                      defaultValue="support@inputgears.com"
+                      defaultValue="support@gamzkit.com"
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 outline-none transition-all"
                     />
                   </div>

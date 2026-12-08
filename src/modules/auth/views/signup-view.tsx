@@ -97,7 +97,7 @@ export default function SignUpView() {
             Create an account
           </h1>
           <p className="text-sm text-gray-500">
-            Join Input Gears to start building
+            Join GamzKit to start building
           </p>
         </div>
 

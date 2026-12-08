@@ -610,7 +610,7 @@ interface AppearanceFormProps {
                     <input
                       {...barForm.register("email")}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-indigo-500 outline-none transition-all"
-                      placeholder="support@inputgears.com"
+                      placeholder="support@gamzkit.com"
                     />
                     {barForm.formState.errors.email && (
                       <p className="text-red-500 text-xs">
@@ -1059,7 +1059,7 @@ interface AppearanceFormProps {
                 </div>
                 <div className="flex-1 bg-[#3a3a3a] rounded-md flex justify-center py-1">
                   <span className="text-[11px] text-gray-400 font-medium font-sans flex items-center gap-1">
-                    <span className="text-gray-500 dark:text-gray-400">🔒</span> inputgears.com
+                    <span className="text-gray-500 dark:text-gray-400">🔒</span> gamzkit.com
                   </span>
                 </div>
                 <div className="w-10"></div>

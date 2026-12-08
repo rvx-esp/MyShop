@@ -204,7 +204,7 @@ async function main() {
     where: { id: "general" },
     create: {
       id: "general",
-      topBarText: "🚀 Welcome to Input Gears - Your Premium Gear Shop!",
+      topBarText: "🚀 Welcome to GamzKit - Your Premium Gear Shop!",
       topBarActive: true,
       maintenanceMode: false,
     },
@@ -258,7 +258,7 @@ async function main() {
             name: "Demo Customer",
             phone: "01700000000",
             address: "Demo Street, Dhaka",
-            email: "demo@inputgears.local",
+            email: "demo@gamzkit.local",
             totalAmount: Math.round(p.price * qty * 100) / 100,
             status: "DELIVERED",
             paymentStatus: "PAID",

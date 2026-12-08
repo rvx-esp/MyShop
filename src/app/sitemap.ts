@@ -5,7 +5,7 @@ export const revalidate = 3600; // Revalidate sitemap every hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
-    process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "https://inputgears.com";
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "https://gamzkit.com";
 
   // Static routes
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -19,28 +19,28 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3000"
   ),
   title: {
-    default: "Input Gears | Premium Mechanical Keyboards & Gear",
-    template: "%s | Input Gears",
+    default: "GamzKit | Premium Mechanical Keyboards & Gear",
+    template: "%s | GamzKit",
   },
   description:
-    "Explore Input Gears for premium mechanical keyboards, high-performance gaming mice, and professional desk accessories. Level up your productivity setup.",
+    "Explore GamzKit for premium mechanical keyboards, high-performance gaming mice, and professional desk accessories. Level up your productivity setup.",
   keywords: [
     "mechanical keyboards",
     "gaming gear",
     "custom keyboards",
-    "Input Gears",
+    "GamzKit",
     "productivity setup",
     "audiophile gear",
   ],
-  authors: [{ name: "Input Gears Team" }],
-  creator: "Input Gears",
-  publisher: "Input Gears",
+  authors: [{ name: "GamzKit Team" }],
+  creator: "GamzKit",
+  publisher: "GamzKit",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Input Gears",
-    title: "Input Gears | Premium Gear for Productivity",
+    siteName: "GamzKit",
+    title: "GamzKit | Premium Gear for Productivity",
     description:
       "Premium selection of mechanical keyboards and high-performance gear for enthusiasts.",
     images: [
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
         url: "/input-gears.webp",
         width: 1200,
         height: 630,
-        alt: "Input Gears Branding",
+        alt: "GamzKit Branding",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Input Gears | Premium Gear for Productivity",
+    title: "GamzKit | Premium Gear for Productivity",
     description:
       "Premium selection of mechanical keyboards and high-performance gear.",
     images: ["/input-gears.webp"],
@@ -73,7 +73,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Input Gears",
+    name: "GamzKit",
     url: process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3000",
     potentialAction: {
       "@type": "SearchAction",

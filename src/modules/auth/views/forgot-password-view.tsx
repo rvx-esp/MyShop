@@ -100,8 +100,8 @@ export default function ForgotPasswordView() {
                     contact support
                   </Link>{" "}
                   or email{" "}
-                  <a href="mailto:support@inputgears.com" className="text-indigo-600 hover:underline font-medium">
-                    support@inputgears.com
+                  <a href="mailto:support@gamzkit.com" className="text-indigo-600 hover:underline font-medium">
+                    support@gamzkit.com
                   </a>.
                 </p>
               </div>

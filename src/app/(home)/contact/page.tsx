@@ -63,8 +63,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900">Email Us</h3>
-                    <p className="text-gray-500">support@inputgears.com</p>
-                    <p className="text-gray-500">sales@inputgears.com</p>
+                    <p className="text-gray-500">support@gamzkit.com</p>
+                    <p className="text-gray-500">sales@gamzkit.com</p>
                   </div>
                 </div>
 

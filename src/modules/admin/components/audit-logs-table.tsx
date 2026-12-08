@@ -52,7 +52,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_01",
     adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@inputgears.com" },
+    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
     action: "UPDATE_PRODUCT",
     entityType: "PRODUCT",
     entityId: "prod_keychron_q1_pro",
@@ -62,7 +62,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_02",
     adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@inputgears.com" },
+    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
     action: "APPROVE_RETURN",
     entityType: "RETURN",
     entityId: "ret_99214_case",
@@ -72,7 +72,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_03",
     adminId: "admin_02",
-    admin: { name: "Sarah Jenkins", email: "sarah@inputgears.com" },
+    admin: { name: "Sarah Jenkins", email: "sarah@gamzkit.com" },
     action: "CREATE_COUPON",
     entityType: "COUPON",
     entityId: "cpn_flash_weekend",
@@ -82,7 +82,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_04",
     adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@inputgears.com" },
+    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
     action: "UPDATE_ORDER_STATUS",
     entityType: "ORDER",
     entityId: "ord_884920",
@@ -92,7 +92,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_05",
     adminId: "admin_02",
-    admin: { name: "Sarah Jenkins", email: "sarah@inputgears.com" },
+    admin: { name: "Sarah Jenkins", email: "sarah@gamzkit.com" },
     action: "UPDATE_APPEARANCE",
     entityType: "APPEARANCE",
     entityId: "theme_hero_slide_01",
@@ -102,7 +102,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_06",
     adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@inputgears.com" },
+    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
     action: "DELETE_COUPON",
     entityType: "COUPON",
     entityId: "cpn_old_winter_sale",
@@ -112,7 +112,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_07",
     adminId: "admin_03",
-    admin: { name: "Alex Rivera", email: "alex@inputgears.com" },
+    admin: { name: "Alex Rivera", email: "alex@gamzkit.com" },
     action: "UPDATE_CUSTOMER_ROLE",
     entityType: "USER",
     entityId: "usr_customer_8471",
@@ -122,7 +122,7 @@ const demoAuditLogs: AuditLog[] = [
   {
     id: "log_08",
     adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@inputgears.com" },
+    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
     action: "REFUND_ORDER",
     entityType: "ORDER",
     entityId: "ord_771924",

@@ -1,9 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Github,
   Linkedin,
   Globe,
-  Zap,
 } from "lucide-react";
 
 // --- Type Definitions (Strict Type Safety) ---
@@ -48,7 +48,7 @@ const FOOTER_LINKS: FooterColumn[] = [
     ],
   },
   {
-    title: "InputGears",
+    title: "GamzKit",
     links: [
       { label: "Gaming Keyboards", href: "/products?category=keyboards" },
       { label: "High Precision Mice", href: "/products?category=mice" },
@@ -80,11 +80,11 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 text-white group w-fit"
             >
-              <div className="p-2 bg-indigo-600/20 text-indigo-400 rounded-lg border border-indigo-500/30 group-hover:border-indigo-400 transition-colors shadow-xs shadow-indigo-500/20">
-                <Zap size={20} fill="currentColor" />
+              <div className="px-2.5 py-2.5 bg-indigo-600/20 rounded-lg border border-indigo-500/30 group-hover:border-indigo-400 transition-colors shadow-xs shadow-indigo-500/20">
+                <Image src="/logo.png" alt="GamzKit logo" width={1235} height={491} className="h-4 w-auto" />
               </div>
               <span className="text-xl font-bold tracking-tight">
-                Input Gears
+                GamzKit
               </span>
             </Link>
             <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
@@ -123,7 +123,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-zinc-500 order-2 md:order-1">
-            &copy; {currentYear} Input Gears Inc. All rights reserved.
+            &copy; {currentYear} GamzKit Inc. All rights reserved.
           </div>
 
           {/* Social Icons */}
