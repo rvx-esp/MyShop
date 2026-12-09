@@ -1,6 +1,8 @@
 import { getStoreAppearance } from "@/modules/admin/actions";
 import HeroSection from "@/modules/home/components/hero";
 import BrandTicker from "@/modules/home/components/brand-ticker";
+import PromoBanner from "@/modules/home/components/promo-banner";
+import CategoryTiles from "@/modules/home/components/category-tiles";
 import FeaturedProducts from "@/modules/home/components/featured-products";
 import CategoryShowcase from "@/modules/home/components/category-showcase";
 import StoreHighlights from "@/modules/home/components/store-highlights";
@@ -12,6 +14,8 @@ export default async function Home() {
     <>
       <HeroSection slides={slides} />
       <BrandTicker />
+      <PromoBanner />
+      <CategoryTiles />
       <FeaturedProducts />
       <CategoryShowcase
         title="Featured Keyboards"
