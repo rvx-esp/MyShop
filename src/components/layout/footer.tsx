@@ -1,10 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Github,
-  Linkedin,
-  Globe,
-} from "lucide-react";
 
 // --- Type Definitions (Strict Type Safety) ---
 
@@ -58,11 +53,8 @@ const FOOTER_LINKS: FooterColumn[] = [
   },
 ];
 
-const SOCIAL_LINKS: SocialLink[] = [
-  { platform: "GitHub", icon: Github, href: "https://github.com/justrakibhassan" },
-  { platform: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/justrakibhassan" },
-  { platform: "Portfolio", icon: Globe, href: "https://rakibhassan.vercel.app" },
-];
+// Add your own store social links here (Facebook, Instagram, YouTube, ...).
+const SOCIAL_LINKS: SocialLink[] = [];
 
 // --- Components ---
 
@@ -127,6 +119,7 @@ export function Footer() {
           </div>
 
           {/* Social Icons */}
+          {SOCIAL_LINKS.length > 0 && (
           <div className="flex items-center gap-3 order-1 md:order-2">
             {SOCIAL_LINKS.map((item) => (
               <a
@@ -141,6 +134,7 @@ export function Footer() {
               </a>
             ))}
           </div>
+          )}
         </div>
       </div>
     </footer>
