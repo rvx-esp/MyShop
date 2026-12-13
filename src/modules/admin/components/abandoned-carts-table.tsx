@@ -5,7 +5,7 @@ import Image from "next/image";
 import { format, formatDistanceToNow } from "date-fns";
 import {
   ShoppingCart,
-  DollarSign,
+  Banknote,
   Clock,
   Send,
   Mail,
@@ -170,14 +170,14 @@ export function AbandonedCartsTable({ data: initialData }: AbandonedCartsTablePr
     const time = new Date(c.lastActive).getTime();
     return Date.now() - time <= 1000 * 60 * 60 * 24;
   }).length;
-  const highValue = carts.filter((c) => c.totalAmount >= 100).length;
+  const highValue = carts.filter((c) => c.totalAmount >= 10000).length;
   const multiItems = carts.filter((c) => c.itemsCount > 1).length;
 
   // Filtering
   const filteredCarts = useMemo(() => {
     return carts.filter((cart) => {
       // 1. Tab filter
-      if (filterTab === "HIGH_VALUE" && cart.totalAmount < 100) return false;
+      if (filterTab === "HIGH_VALUE" && cart.totalAmount < 10000) return false;
       if (filterTab === "RECENT") {
         const time = new Date(cart.lastActive).getTime();
         if (Date.now() - time > 1000 * 60 * 60 * 24) return false;
@@ -265,7 +265,7 @@ export function AbandonedCartsTable({ data: initialData }: AbandonedCartsTablePr
 
   const TABS = [
     { label: "All Carts", value: "ALL" as const, count: totalCarts },
-    { label: "High Value (>$100)", value: "HIGH_VALUE" as const, count: highValue },
+    { label: "High Value (10,000.00৳+)", value: "HIGH_VALUE" as const, count: highValue },
     { label: "Recent 24h", value: "RECENT" as const, count: recent24h },
     { label: "Multiple Items", value: "MULTI" as const, count: multiItems },
   ];
@@ -416,7 +416,7 @@ export function AbandonedCartsTable({ data: initialData }: AbandonedCartsTablePr
           </div>
 
           <div className="px-3.5 py-2 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl shadow-2xs text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-            <DollarSign size={14} className="text-emerald-500" />
+            <Banknote size={14} className="text-emerald-500" />
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">Potential Revenue:</span>
             <span className="font-black text-emerald-700 dark:text-emerald-300">
               {formatPrice(totalRevenue)}

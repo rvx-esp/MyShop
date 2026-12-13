@@ -1,5 +1,6 @@
 "use server";
 
+import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { OrderStatus, Prisma, UserRole } from "@prisma/client";
@@ -1402,7 +1403,7 @@ export async function updateProductSale(
       entityType: "PRODUCT",
       entityId: productId,
       details: isOnSale
-        ? `Marked "${product.name}" on sale${salePrice ? ` at $${salePrice}` : ""}${saleEndDate ? ` until ${saleEndDate}` : ""}`
+        ? `Marked "${product.name}" on sale${salePrice ? ` at ${formatPrice(Number(salePrice))}` : ""}${saleEndDate ? ` until ${saleEndDate}` : ""}`
         : `Removed "${product.name}" from sale`,
     });
 

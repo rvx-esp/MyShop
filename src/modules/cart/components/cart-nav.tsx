@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export default function CartNav() {
   );
   const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const freeShippingThreshold = 100;
+  const freeShippingThreshold = 1000;
   const progress = Math.min((total / freeShippingThreshold) * 100, 100);
   const remainingForFreeShipping = freeShippingThreshold - total;
 
@@ -99,7 +100,7 @@ export default function CartNav() {
                         <span>
                           Add{" "}
                           <span className="font-bold">
-                            ${remainingForFreeShipping.toFixed(2)}
+                            {formatPrice(remainingForFreeShipping)}
                           </span>{" "}
                           more for free shipping
                         </span>
@@ -147,7 +148,7 @@ export default function CartNav() {
                             </Link>
                           </h3>
                           <p className="font-bold text-gray-900 whitespace-nowrap">
-                            ${(item.price * item.quantity).toFixed(2)}
+                            {formatPrice((item.price * item.quantity))}
                           </p>
                         </div>
 
@@ -179,7 +180,7 @@ export default function CartNav() {
                 <p className="text-base font-medium text-gray-600">Subtotal</p>
                 <div className="text-right">
                   <p className="text-2xl font-bold text-gray-900">
-                    ${total.toFixed(2)}
+                    {formatPrice(total)}
                   </p>
                   <p className="text-[10px] text-gray-600 mt-1">
                     Shipping & taxes calculated at checkout

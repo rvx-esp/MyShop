@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { toggleBanUser } from "@/modules/admin/actions";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import EditCustomerModal from "./edit-customer-modal";
 import ChangeRoleModal from "./change-role-modal";
 import { UserRole } from "@prisma/client";
@@ -275,7 +275,7 @@ export default function CustomerDetailsClient({ user }: CustomerDetailsClientPro
                 </div>
               </div>
               <h4 className="text-2xl font-black text-gray-900 dark:text-white tabular-nums leading-none">
-                ${avgOrderValue.toFixed(0)}
+                {formatPrice(avgOrderValue)}
               </h4>
             </div>
 
@@ -287,7 +287,7 @@ export default function CustomerDetailsClient({ user }: CustomerDetailsClientPro
                 </div>
               </div>
               <h4 className="text-2xl font-black text-gray-900 dark:text-white tabular-nums leading-none">
-                ${totalSpent.toLocaleString()}
+                {formatPrice(totalSpent)}
               </h4>
             </div>
           </div>
@@ -341,7 +341,7 @@ export default function CustomerDetailsClient({ user }: CustomerDetailsClientPro
                         <div className="flex items-center gap-4 justify-between sm:justify-end">
                           <div className="flex flex-col items-start sm:items-end">
                             <span className="text-sm font-bold text-indigo-600 tabular-nums">
-                              ${order.totalAmount.toFixed(2)}
+                              {formatPrice(order.totalAmount)}
                             </span>
                             <span className={cn(
                               "text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border",

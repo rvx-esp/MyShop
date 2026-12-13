@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import { logger } from "./logger";
 
 export interface InvoiceEmailOptions {
@@ -24,7 +25,7 @@ export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promi
     <tr>
       <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.name}</td>
       <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: center;">${item.quantity}</td>
-      <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;">$${(item.price * item.quantity).toFixed(2)}</td>
+      <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;">${formatPrice((item.price * item.quantity))}</td>
     </tr>`
     )
     .join("");
@@ -52,7 +53,7 @@ export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promi
     
     <div style="margin-top: 20px; text-align: right;">
       <p style="font-size: 16px; font-weight: bold; color: #1e293b;">
-        Total Amount: <span style="color: #4f46e5;">$${totalAmount.toFixed(2)}</span>
+        Total Amount: <span style="color: #4f46e5;">${formatPrice(totalAmount)}</span>
       </p>
       <p style="font-size: 12px; color: #64748b;">Payment Method: ${paymentMethod}</p>
     </div>

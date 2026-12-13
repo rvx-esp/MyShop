@@ -22,13 +22,13 @@ import {
   EyeOff,
   Image as ImageIcon,
   Sparkles,
-  DollarSign,
+  Banknote,
   Package,
   Sliders,
   Check,
   ChevronDown,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCard from "@/modules/products/components/product-card";
@@ -872,18 +872,18 @@ export default function ProductEditForm({
           {/* Card 2: Pricing & Stock Inventory */}
           <div className="bg-white dark:bg-gray-900 p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xs space-y-4">
             <h2 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-gray-100 dark:border-gray-800">
-              <DollarSign size={16} className="text-indigo-600" /> Pricing & Inventory
+              <Banknote size={16} className="text-indigo-600" /> Pricing & Inventory
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
               {/* Price */}
               <div className="space-y-1">
                 <label className="text-xs font-bold text-gray-700 dark:text-gray-300">
-                  Price (USD) <span className="text-red-500">*</span>
+                  Price (BDT) <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xs">
-                    $
+                    ৳
                   </span>
                   <input
                     type="number"
@@ -1127,7 +1127,7 @@ export default function ProductEditForm({
                   <div className="p-4 bg-neutral-50 dark:bg-neutral-800/60 rounded-xl">
                     <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-tight">Price Point</p>
                     <p className="text-lg font-black text-neutral-900 dark:text-white">
-                      ${watchedValues.price}
+                      {formatPrice(Number(watchedValues.price) || 0)}
                     </p>
                   </div>
                 </div>

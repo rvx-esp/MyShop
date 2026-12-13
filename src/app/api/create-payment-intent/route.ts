@@ -81,7 +81,7 @@ export async function POST(req: Request) {
       if (ownerId && ownerId !== (userId ?? "")) {
         return NextResponse.json({ error: "Invalid payment session" }, { status: 403 });
       }
-      if (existing.currency !== "usd") {
+      if (existing.currency !== "bdt") {
         return NextResponse.json({ error: "Invalid payment session" }, { status: 400 });
       }
 
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
 
     const paymentIntent = await stripe.paymentIntents.create({
       amount: totals.totalCents,
-      currency: "usd",
+      currency: "bdt",
       automatic_payment_methods: { enabled: true },
       metadata,
     });

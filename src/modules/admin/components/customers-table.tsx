@@ -24,7 +24,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { deleteUsers, toggleBanUser } from "@/modules/admin/actions";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { AlertModal } from "@/components/ui/alert-modal";
 import EditCustomerModal from "./edit-customer-modal";
 import ChangeRoleModal from "./change-role-modal";
@@ -360,7 +360,7 @@ export default function CustomersTable({ customers }: CustomersTableProps) {
                   </td>
                   <td className="px-6 py-5">
                     <span className="text-sm font-black text-indigo-600 tabular-nums">
-                      ${totalSpent.toLocaleString()}
+                      {formatPrice(totalSpent)}
                     </span>
                   </td>
                   <td className="px-6 py-5">

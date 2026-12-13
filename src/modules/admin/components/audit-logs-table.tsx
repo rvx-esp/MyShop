@@ -56,7 +56,7 @@ const demoAuditLogs: AuditLog[] = [
     action: "UPDATE_PRODUCT",
     entityType: "PRODUCT",
     entityId: "prod_keychron_q1_pro",
-    details: "Updated stock from 12 to 24 and set sale price to $189.00",
+    details: "Updated stock from 12 to 24 and set sale price to 189.00৳",
     createdAt: new Date(Date.now() - 1000 * 60 * 18), // 18 mins ago
   },
   {
@@ -66,7 +66,7 @@ const demoAuditLogs: AuditLog[] = [
     action: "APPROVE_RETURN",
     entityType: "RETURN",
     entityId: "ret_99214_case",
-    details: "Approved return request #RET-99214 for customer John Doe ($149.00)",
+    details: "Approved return request #RET-99214 for customer John Doe (149.00৳)",
     createdAt: new Date(Date.now() - 1000 * 60 * 45), // 45 mins ago
   },
   {
@@ -126,7 +126,7 @@ const demoAuditLogs: AuditLog[] = [
     action: "REFUND_ORDER",
     entityType: "ORDER",
     entityId: "ord_771924",
-    details: "Issued partial refund of $45.00 via Stripe settlement",
+    details: "Issued partial refund of 45.00৳ via Stripe settlement",
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 72), // 3 days ago
   },
 ];

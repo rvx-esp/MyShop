@@ -633,7 +633,7 @@ interface AppearanceFormProps {
                         <input
                           {...barForm.register("centerText")}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:border-indigo-500 outline-none transition-all"
-                          placeholder="e.g. Free Shipping on Orders Over $1000!"
+                          placeholder="e.g. Free Shipping on Orders Over 1,000.00৳!"
                         />
                       </div>
                       <div className="space-y-1">

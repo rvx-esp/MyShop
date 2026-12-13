@@ -31,7 +31,7 @@ import {
   CheckCircle2,
   Ticket,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import CheckoutSkeleton from "../components/checkout-skeleton";
 import { placeOrder, validateCoupon, saveCheckoutAddress } from "../actions";
 import { getUserAddresses } from "@/modules/account/address-actions";
@@ -72,7 +72,7 @@ interface Quote {
   couponError: string | null;
 }
 
-const money = (cents: number) => (cents / 100).toFixed(2);
+const money = (cents: number) => formatPrice(cents / 100);
 
 export default function CheckoutForm() {
   const cart = useCart();
@@ -659,7 +659,7 @@ function CheckoutContent({
                     <option value="">Select Shipping Zone (Default)</option>
                     {zones.map((zone) => (
                       <option key={zone.id} value={zone.id}>
-                        {zone.name} (${zone.charge.toFixed(2)})
+                        {zone.name} ({formatPrice(zone.charge)})
                       </option>
                     ))}
                   </select>
@@ -789,7 +789,7 @@ function CheckoutContent({
                       </p>
                     </div>
                     <p className="text-sm font-bold">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatPrice((item.price * item.quantity))}
                     </p>
                   </div>
                 ))}
@@ -856,7 +856,7 @@ function CheckoutContent({
               <div className="space-y-3 border-t border-dashed border-gray-200 pt-6 text-sm">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-medium">${money(quote.subtotalCents)}</span>
+                  <span className="font-medium">{money(quote.subtotalCents)}</span>
                 </div>
 
                 {quote.discountCents > 0 && (
@@ -865,28 +865,28 @@ function CheckoutContent({
                       <Tag size={14} />
                       <span>Discount ({quote.couponCode})</span>
                     </div>
-                    <span>-${money(quote.discountCents)}</span>
+                    <span>-{money(quote.discountCents)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between">
                   <span>Shipping</span>
                   <span>
-                    {quote.shippingCents === 0 ? "Free" : `$${money(quote.shippingCents)}`}
+                    {quote.shippingCents === 0 ? "Free" : `${money(quote.shippingCents)}`}
                   </span>
                 </div>
 
                 {quote.taxRate > 0 && (
                   <div className="flex justify-between text-gray-500">
                     <span>VAT/Tax ({quote.taxRate}%)</span>
-                    <span>${money(quote.taxCents)}</span>
+                    <span>{money(quote.taxCents)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between items-end pt-3 border-t border-gray-100 mt-3">
                   <span className="text-base font-bold">Total</span>
                   <span className="text-2xl font-extrabold text-indigo-600">
-                    ${money(quote.totalCents)}
+                    {money(quote.totalCents)}
                   </span>
                 </div>
               </div>
@@ -966,7 +966,7 @@ function CheckoutContent({
                 ) : paymentMethod === "cod" ? (
                   "Confirm Order"
                 ) : (
-                  `Pay $${money(quote.totalCents)}`
+                  `Pay ${money(quote.totalCents)}`
                 )}
               </button>
 

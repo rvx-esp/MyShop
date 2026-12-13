@@ -12,7 +12,7 @@ import {
   AlertTriangle,
   Package,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 interface ReviewWithProduct {
   id: string;
@@ -187,7 +187,7 @@ export default function AccountReviewsView({ reviews }: AccountReviewsViewProps)
                         {product.name}
                       </Link>
                       <p className="text-xs font-bold text-gray-400 mt-1 uppercase">
-                        Price: ${product.price.toFixed(2)}
+                        Price: {formatPrice(product.price)}
                       </p>
                     </div>
                   </div>

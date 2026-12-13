@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Check, Heart, Search, Star } from "lucide-react";
 import { CompareIcon } from "@/components/ui/compare-icon";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { useCart, CartItem } from "@/modules/cart/hooks/use-cart";
 import { MouseEventHandler, useState, useEffect, memo, useMemo } from "react";
 import { useWishlist } from "@/modules/products/hooks/use-wishlist";
@@ -84,18 +84,12 @@ const ProductCard = memo(({ data }: ProductCardProps) => {
   };
 
   const formattedPrice = useMemo(() => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(data.price);
+    return formatPrice(data.price);
   }, [data.price]);
 
   const formattedSalePrice = useMemo(() => {
     if (data.isOnSale && data.salePrice) {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(data.salePrice);
+      return formatPrice(data.salePrice);
     }
     return null;
   }, [data.isOnSale, data.salePrice]);

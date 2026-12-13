@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -236,7 +237,7 @@ export default function MobileSearchModal() {
                           </span>
                         )}
                         <p className="text-xs font-bold text-gray-900 mt-0.5">
-                          ${Number(product.price).toFixed(2)}
+                          {formatPrice(Number(product.price))}
                         </p>
                       </div>
                       <ChevronRight size={16} className="text-gray-300 group-hover:text-gray-600 transition-colors shrink-0" />

@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import {
   Download,
@@ -133,7 +134,7 @@ export default async function OrdersPage({
               Total Revenue:
             </span>
             <span className="font-black text-emerald-700 dark:text-emerald-300">
-              ${totalRevenue.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {formatPrice(totalRevenue)}
             </span>
           </div>
 

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import {
-  DollarSign,
+  Banknote,
   ShoppingBag,
   Users,
   Package,
@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
     {
       title: "Total Revenue",
       value: formatPrice(revenue),
-      icon: DollarSign,
+      icon: Banknote,
       desc: "Gross sales (excluding cancelled)",
       color: "text-indigo-600 dark:text-indigo-400",
       bg: "bg-indigo-50 dark:bg-indigo-950/40",
@@ -321,7 +321,7 @@ export default async function AdminDashboardPage() {
                     </div>
                   </div>
                   <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">
-                    ${product.price.toFixed(2)}
+                    {formatPrice(product.price)}
                   </span>
                 </Link>
               ))}
@@ -462,7 +462,7 @@ export default async function AdminDashboardPage() {
                     </td>
                     <td className="px-5 py-3.5">
                       <span className="font-bold text-xs text-indigo-600 dark:text-indigo-400">
-                        ${order.totalAmount.toFixed(2)}
+                        {formatPrice(order.totalAmount)}
                       </span>
                     </td>
                     <td className="px-5 py-3.5">

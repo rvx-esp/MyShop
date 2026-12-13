@@ -9,7 +9,7 @@ import { useWishlist } from "@/modules/products/hooks/use-wishlist";
 import { useCompare } from "@/modules/products/hooks/use-compare";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { CompareIcon } from "@/components/ui/compare-icon";
 import { Product } from "../types";
 import ProductTabs from "../components/product-tabs";
@@ -258,18 +258,12 @@ const ProductDetailsView = memo(
     }, [activeVariantMeta, product.price]);
 
     const formattedPrice = useMemo(() => {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(effectivePrice);
+      return formatPrice(effectivePrice);
     }, [effectivePrice]);
 
     const discountedPrice = useMemo(() => {
       if (product.isOnSale && regularPrice > effectivePrice) {
-        return new Intl.NumberFormat("en-US", {
-          style: "currency",
-          currency: "USD",
-        }).format(regularPrice);
+        return formatPrice(regularPrice);
       }
       return null;
     }, [regularPrice, effectivePrice, product.isOnSale]);

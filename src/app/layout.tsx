@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3000"
   ),
   title: {
-    default: "GamzKit | Premium Mechanical Keyboards & Gear",
+    default: "GamzKit | Esports Accessories & Gadgets",
     template: "%s | GamzKit",
   },
   description:
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "GamzKit",
-    title: "GamzKit | Premium Gear for Productivity",
+    title: "GamzKit | Esports Accessories & Gadgets",
     description:
       "Premium selection of mechanical keyboards and high-performance gear for enthusiasts.",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GamzKit | Premium Gear for Productivity",
+    title: "GamzKit | Esports Accessories & Gadgets",
     description:
       "Premium selection of mechanical keyboards and high-performance gear.",
     images: ["/og.png"],

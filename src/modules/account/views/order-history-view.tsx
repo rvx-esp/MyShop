@@ -14,7 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import StatusBadge from "@/components/shared/status-badge";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 export interface OrderItem {
   id: string;
@@ -180,7 +180,7 @@ export default function OrderHistoryView({ orders }: OrderHistoryProps) {
                     </div>
                   </td>
                   <td className="px-6 py-6 text-right font-black text-gray-900 text-base">
-                    ${order.totalAmount.toFixed(2)}
+                    {formatPrice(order.totalAmount)}
                   </td>
                   <td className="px-8 py-6 text-right">
                     <Link
@@ -256,7 +256,7 @@ export default function OrderHistoryView({ orders }: OrderHistoryProps) {
                     Total Amount
                   </span>
                   <span className="text-lg font-black text-gray-900">
-                    ${order.totalAmount.toFixed(2)}
+                    {formatPrice(order.totalAmount)}
                   </span>
                 </div>
                 <div className="flex items-center gap-1 text-indigo-600 font-black text-xs uppercase tracking-widest">

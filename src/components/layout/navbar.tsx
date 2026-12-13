@@ -23,7 +23,7 @@ import { useCompare } from "@/modules/products/hooks/use-compare";
 import MobileBottomNav from "./mobile-bottom-nav";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { CompareIcon } from "@/components/ui/compare-icon";
 import { useMobileNav } from "./use-mobile-nav";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
@@ -365,7 +365,7 @@ export default function Navbar({ initialCategories = [] }: { initialCategories?:
                                     {p.name}
                                   </h4>
                                   <div className="flex items-center gap-2 mt-0.5">
-                                    <span className="text-xs font-bold text-indigo-600">${p.price}</span>
+                                    <span className="text-xs font-bold text-indigo-600">{formatPrice(p.price)}</span>
                                     <span className="text-[10px] font-bold text-gray-600 uppercase tracking-tighter bg-gray-50 px-2 py-0.5 rounded-full">
                                       {p.category?.name || p.categoryName || "Gadget"}
                                     </span>

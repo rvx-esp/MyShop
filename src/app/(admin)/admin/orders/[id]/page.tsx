@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -157,7 +158,7 @@ export default async function OrderDetailsPage({
                           </div>
                           <div className="text-right">
                             <p className="text-sm font-black text-gray-900 dark:text-white">
-                              ${item.price.toFixed(2)}
+                              {formatPrice(item.price)}
                             </p>
                             <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                               Qty: {item.quantity}
@@ -169,7 +170,7 @@ export default async function OrderDetailsPage({
                             Fulfillment: {order.status}
                           </span>
                           <p className="text-sm font-black text-indigo-600">
-                            Total: ${(item.price * item.quantity).toFixed(2)}
+                            Total: {formatPrice((item.price * item.quantity))}
                           </p>
                         </div>
                       </div>
@@ -304,11 +305,11 @@ export default async function OrderDetailsPage({
             <div className="p-6 space-y-4">
               <div className="flex justify-between items-center text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
               <div className="flex justify-between items-center text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
                 <span>Tax</span>
-                <span>${tax.toFixed(2)}</span>
+                <span>{formatPrice(tax)}</span>
               </div>
               <div className="flex justify-between items-center text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
                 <span>Shipping</span>
@@ -319,7 +320,7 @@ export default async function OrderDetailsPage({
                   Grand Total
                 </span>
                 <span className="text-2xl font-black text-indigo-600 tracking-tight">
-                  ${order.totalAmount.toFixed(2)}
+                  {formatPrice(order.totalAmount)}
                 </span>
               </div>
 

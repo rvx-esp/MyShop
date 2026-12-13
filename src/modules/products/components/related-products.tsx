@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { Product } from "../types";
@@ -35,10 +36,7 @@ const RelatedProducts = ({ products }: RelatedProductsProps) => {
               ? product.salePrice
               : product.price;
 
-          const formattedPrice = new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD",
-          }).format(effectivePrice);
+          const formattedPrice = formatPrice(effectivePrice);
 
           return (
             <Link

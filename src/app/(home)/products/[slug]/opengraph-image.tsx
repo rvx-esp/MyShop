@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { formatPrice } from "@/lib/utils";
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -42,10 +43,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     );
   }
 
-  const formattedPrice = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(product.price);
+  const formattedPrice = formatPrice(product.price);
 
   return new ImageResponse(
     (

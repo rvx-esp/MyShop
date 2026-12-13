@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Search, CheckCircle2, Truck, AlertCircle, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 interface TrackedOrder {
   id: string;
@@ -223,7 +223,7 @@ export default function TrackOrderPage() {
                       </div>
                     </div>
                     <span className="text-sm font-black text-gray-900 shrink-0">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatPrice((item.price * item.quantity))}
                     </span>
                   </div>
                 ))}
@@ -233,7 +233,7 @@ export default function TrackOrderPage() {
             {/* Total */}
             <div className="flex justify-between items-center pt-4 border-t border-gray-100 font-extrabold text-gray-900">
               <span>Total Amount Paid/Due</span>
-              <span className="text-lg text-indigo-600">${order.totalAmount.toFixed(2)}</span>
+              <span className="text-lg text-indigo-600">{formatPrice(order.totalAmount)}</span>
             </div>
 
           </div>

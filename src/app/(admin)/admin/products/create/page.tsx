@@ -31,7 +31,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import ProductCard from "@/modules/products/components/product-card";
 import { createProduct, getCategoriesOptions } from "@/modules/admin/actions";
-import { generateSlug, cn } from "@/lib/utils";
+import { generateSlug, cn, formatPrice } from "@/lib/utils";
 import ImageUpload from "@/components/ui/image-upload";
 import CategoryModal from "@/modules/admin/components/category-modal";
 import { useSession } from "@/lib/auth-client";
@@ -993,7 +993,7 @@ export default function CreateProductPage() {
                   </h2>
                   <div className="relative">
                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 font-bold">
-                      $
+                      ৳
                     </span>
                     <input
                       type="number"
@@ -1209,7 +1209,7 @@ export default function CreateProductPage() {
                       <div className="flex justify-between items-center py-2">
                         <span className="text-gray-500 dark:text-gray-400 font-medium text-xs uppercase tracking-wider">Price</span>
                         <span className="font-black text-indigo-600 text-base">
-                          ${watchedValues.price?.toString() || "0.00"}
+                          {formatPrice(Number(watchedValues.price) || 0)}
                         </span>
                       </div>
                     </div>

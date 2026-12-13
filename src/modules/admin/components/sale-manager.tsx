@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { updateProductSale, bulkUpdateSale } from "@/modules/admin/actions";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 interface SaleProduct {
   id: string;
@@ -37,10 +37,6 @@ interface SaleProduct {
 
 interface SaleManagerProps {
   products: SaleProduct[];
-}
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
 }
 
 function discountPercent(original: number, sale: number) {
@@ -308,7 +304,7 @@ export default function SaleManager({ products: initialProducts }: SaleManagerPr
           <div className="flex flex-wrap items-center gap-2.5">
             <input
               type="number"
-              placeholder="Sale price ($)"
+              placeholder="Sale price (৳)"
               value={bulkSalePrice}
               onChange={(e) => setBulkSalePrice(e.target.value)}
               className="bg-white/10 border border-white/20 text-white rounded-lg px-3 py-1.5 text-xs w-36 placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-white/40"
@@ -573,11 +569,11 @@ export default function SaleManager({ products: initialProducts }: SaleManagerPr
                             <div className="flex flex-wrap items-end gap-3.5">
                               <div>
                                 <label className="block text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-1">
-                                  Sale Price ($)
+                                  Sale Price (৳)
                                 </label>
                                 <div className="relative">
                                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">
-                                    $
+                                    ৳
                                   </span>
                                   <input
                                     type="number"

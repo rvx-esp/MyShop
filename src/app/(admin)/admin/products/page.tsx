@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Plus, Package, AlertTriangle, DollarSign, History } from "lucide-react";
+import { Plus, Package, AlertTriangle, Banknote, History } from "lucide-react";
 import ProductsTable from "@/modules/admin/components/products-table";
 import { Product } from "@/types/product";
 
@@ -133,7 +133,7 @@ export default async function ProductsPage({
           </div>
 
           <div className="px-3.5 py-2 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 rounded-xl shadow-2xs text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-            <DollarSign size={14} className="text-emerald-500" />
+            <Banknote size={14} className="text-emerald-500" />
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">Inventory:</span>
             <span className="font-bold text-emerald-700 dark:text-emerald-300">
               ${inventoryValue.toLocaleString()}

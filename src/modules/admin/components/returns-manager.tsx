@@ -7,7 +7,7 @@ import {
   Clock,
   CheckCircle2,
   XCircle,
-  DollarSign,
+  Banknote,
   Package,
   Eye,
   Check,
@@ -15,7 +15,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 export interface ReturnItem {
   id: string;
@@ -213,7 +213,7 @@ export default function ReturnsManager() {
       );
     }
 
-    toast.success(`Refund of $${ret.amount.toFixed(2)} processed!`, {
+    toast.success(`Refund of ${formatPrice(ret.amount)} processed!`, {
       description: `Amount refunded to ${ret.customer} for order ${ret.orderNumber}.`,
     });
     setRefundModalReturn(null);
@@ -251,7 +251,7 @@ export default function ReturnsManager() {
               Total Refunded:
             </span>
             <span className="font-black text-emerald-700 dark:text-emerald-300">
-              ${totalRefundedAmount.toFixed(2)}
+              {formatPrice(totalRefundedAmount)}
             </span>
           </div>
         </div>
@@ -368,7 +368,7 @@ export default function ReturnsManager() {
 
                     {/* Refund Amount */}
                     <td className="px-5 py-4 font-black text-gray-900 dark:text-white text-sm">
-                      ${ret.amount.toFixed(2)}
+                      {formatPrice(ret.amount)}
                     </td>
 
                     {/* Status Badge */}
@@ -388,7 +388,7 @@ export default function ReturnsManager() {
                       >
                         {ret.status === "PENDING" && <Clock size={11} />}
                         {ret.status === "APPROVED" && <CheckCircle2 size={11} />}
-                        {ret.status === "REFUNDED" && <DollarSign size={11} />}
+                        {ret.status === "REFUNDED" && <Banknote size={11} />}
                         {ret.status === "REJECTED" && <XCircle size={11} />}
                         <span>{ret.status}</span>
                       </span>
@@ -438,7 +438,7 @@ export default function ReturnsManager() {
                               className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-all shadow-2xs inline-flex items-center gap-1 cursor-pointer"
                               title="Process Refund"
                             >
-                              <DollarSign size={12} />
+                              <Banknote size={12} />
                               <span>Refund</span>
                             </button>
                             <button
@@ -548,7 +548,7 @@ export default function ReturnsManager() {
           <div className="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                <DollarSign size={20} />
+                <Banknote size={20} />
               </div>
               <div>
                 <h3 className="text-base font-bold text-gray-900 dark:text-white">
@@ -571,7 +571,7 @@ export default function ReturnsManager() {
               </div>
               <div className="flex justify-between border-t border-emerald-200/60 dark:border-emerald-800/60 pt-1.5 font-bold text-sm">
                 <span className="text-gray-900 dark:text-white">Total Refund Amount:</span>
-                <span className="text-emerald-700 dark:text-emerald-300">${refundModalReturn.amount.toFixed(2)}</span>
+                <span className="text-emerald-700 dark:text-emerald-300">{formatPrice(refundModalReturn.amount)}</span>
               </div>
             </div>
 
@@ -632,7 +632,7 @@ export default function ReturnsManager() {
                 <div className="text-right">
                   <span className="text-gray-500 dark:text-gray-400 block text-[11px]">Refund Value</span>
                   <span className="font-black text-base text-gray-900 dark:text-white">
-                    ${selectedReturn.amount.toFixed(2)}
+                    {formatPrice(selectedReturn.amount)}
                   </span>
                 </div>
               </div>
@@ -715,7 +715,7 @@ export default function ReturnsManager() {
                     onClick={() => setRefundModalReturn(selectedReturn)}
                     className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors shadow-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <DollarSign size={14} />
+                    <Banknote size={14} />
                     <span>Process Refund</span>
                   </button>
                 )}

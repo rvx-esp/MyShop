@@ -350,7 +350,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
                     Store Currency
                   </label>
                   <select className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 outline-none">
-                    <option>USD ($)</option>
+                    <option>BDT (৳)</option>
                     <option>BDT (৳)</option>
                     <option>EUR (€)</option>
                   </select>

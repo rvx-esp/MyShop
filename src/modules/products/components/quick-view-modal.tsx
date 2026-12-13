@@ -26,7 +26,7 @@ import { useSession } from "@/lib/auth-client";
 import { createPortal } from "react-dom";
 import { getReviewStats } from "../../reviews/actions";
 import { Product } from "@/types/product";
-import { getSwatchColorHex } from "@/lib/utils";
+import { getSwatchColorHex, formatPrice } from "@/lib/utils";
 import { CompareIcon } from "@/components/ui/compare-icon";
 
 export interface QuickViewProduct {
@@ -238,15 +238,9 @@ const QuickViewModalInner: React.FC<QuickViewModalInnerProps> = ({
       ? activeVariantMeta.regularPrice
       : product.price;
 
-  const formattedPrice = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(effectivePrice);
+  const formattedPrice = formatPrice(effectivePrice);
 
-  const originalPrice = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(regularPrice);
+  const originalPrice = formatPrice(regularPrice);
 
   const discountPercentage =
     regularPrice > effectivePrice

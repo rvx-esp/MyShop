@@ -2,7 +2,7 @@
 
 import { useQueryState, useQueryStates, parseAsString, parseAsFloat } from "nuqs";
 import { Search, X, SlidersHorizontal, RotateCcw } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { 
   Accordion, 
   AccordionContent, 
@@ -43,13 +43,13 @@ export default function ProductFilters({ categories, brands }: ProductFiltersPro
   const maxPrice = priceQuery.maxPrice;
 
   // Local state for price slider to keep slider handle movements buttery smooth
-  const [priceRange, setPriceRange] = useState<[number, number]>([minPrice ?? 0, maxPrice ?? 2000]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([minPrice ?? 0, maxPrice ?? 200000]);
   const [prevPrices, setPrevPrices] = useState({ min: minPrice, max: maxPrice });
 
   // Sync local state when url query params change (e.g. on reset or direct navigation)
   if (prevPrices.min !== minPrice || prevPrices.max !== maxPrice) {
     setPrevPrices({ min: minPrice, max: maxPrice });
-    setPriceRange([minPrice ?? 0, maxPrice ?? 2000]);
+    setPriceRange([minPrice ?? 0, maxPrice ?? 200000]);
   }
 
   const activeFiltersCount = [category, brand, minPrice, maxPrice, sort !== "newest" ? sort : null].filter(Boolean).length;
@@ -60,7 +60,7 @@ export default function ProductFilters({ categories, brands }: ProductFiltersPro
     setBrand("");
     setPriceQuery({ minPrice: null, maxPrice: null });
     setSort("newest");
-    setPriceRange([0, 2000]);
+    setPriceRange([0, 200000]);
   };
 
   const handlePriceChange = (value: number[]) => {
@@ -117,19 +117,19 @@ export default function ProductFilters({ categories, brands }: ProductFiltersPro
         <div className="space-y-5 px-1">
           <Slider
             value={priceRange}
-            max={2000}
-            step={50}
+            max={200000}
+            step={500}
             onValueChange={handlePriceChange}
             className="[&_.relative]:h-1.5 **:data-[slot=slider-range]:bg-gray-950 **:data-[slot=slider-thumb]:bg-white **:data-[slot=slider-thumb]:border-gray-950"
           />
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 text-center bg-gray-50 border border-gray-100 rounded-xl py-2">
               <span className="text-[10px] font-bold text-gray-400 block mb-0.5">Min price</span>
-              <span className="text-xs font-black text-gray-950">${priceRange[0]}</span>
+              <span className="text-xs font-black text-gray-950">{formatPrice(priceRange[0])}</span>
             </div>
             <div className="flex-1 text-center bg-gray-50 border border-gray-100 rounded-xl py-2">
               <span className="text-[10px] font-bold text-gray-400 block mb-0.5">Max price</span>
-              <span className="text-xs font-black text-gray-950">${priceRange[1]}+</span>
+              <span className="text-xs font-black text-gray-950">{formatPrice(priceRange[1])}+</span>
             </div>
           </div>
         </div>

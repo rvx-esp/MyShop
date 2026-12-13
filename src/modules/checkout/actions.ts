@@ -135,7 +135,7 @@ export async function placeOrder(
       if (
         paymentIntent.status !== "succeeded" ||
         paymentIntent.amount !== totals.totalCents ||
-        paymentIntent.currency !== "usd"
+        paymentIntent.currency !== "bdt"
       ) {
         throw new Error("Payment verification failed");
       }

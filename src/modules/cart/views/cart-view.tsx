@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -127,14 +128,14 @@ export default function CartView() {
                         </p>
                       )}
                       <p className="text-gray-500 text-sm mt-1.5 font-medium">
-                        ${item.price.toFixed(2)}{" "}
+                        {formatPrice(item.price)}{" "}
                         <span className="text-gray-300 px-1">×</span>{" "}
                         {item.quantity}
                       </p>
                     </div>
 
                     <p className="font-bold text-lg text-gray-900">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatPrice((item.price * item.quantity))}
                     </p>
                   </div>
 
@@ -245,7 +246,7 @@ export default function CartView() {
               <div className="space-y-4 text-sm relative z-10">
                 <div className="flex justify-between text-gray-500 font-medium">
                   <span>Subtotal</span>
-                  <span className="text-gray-900 font-semibold">${subtotal.toFixed(2)}</span>
+                  <span className="text-gray-900 font-semibold">{formatPrice(subtotal)}</span>
                 </div>
 
                 <div className="flex justify-between text-gray-500 font-medium items-center">
@@ -268,7 +269,7 @@ export default function CartView() {
                   </div>
                   <div className="text-right">
                     <span className="text-3xl font-extrabold text-indigo-600 tracking-tight">
-                      ${subtotal.toFixed(2)}
+                      {formatPrice(subtotal)}
                     </span>
                   </div>
                 </div>

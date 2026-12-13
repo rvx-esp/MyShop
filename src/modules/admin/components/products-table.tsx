@@ -24,7 +24,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { deleteProducts, updateProductStatus } from "@/modules/admin/actions";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { useQueryState } from "nuqs";
 
 import { Product } from "@/types/product";
@@ -467,7 +467,7 @@ export default function ProductsTable({
                       {/* Price */}
                       <td className="px-4 py-3.5">
                         <span className="font-bold text-gray-900 dark:text-white text-xs sm:text-sm">
-                          ${product.price.toFixed(2)}
+                          {formatPrice(product.price)}
                         </span>
                       </td>
 

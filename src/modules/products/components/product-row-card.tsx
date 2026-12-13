@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Check, Heart, Search } from "lucide-react";
@@ -33,10 +34,7 @@ const ProductRowCard = memo(({ data }: ProductRowCardProps) => {
   }, []);
 
   const formattedPrice = useMemo(() => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-    }).format(data.price);
+    return formatPrice(data.price);
   }, [data.price]);
 
   const isWishlisted = isMounted ? wishlist.isInWishlist(data.id) : false;
@@ -211,7 +209,7 @@ const ProductRowCard = memo(({ data }: ProductRowCardProps) => {
             {data.isOnSale && data.salePrice ? (
               <div className="flex items-baseline gap-1.5">
                 <span className="font-extrabold text-sm sm:text-xl text-rose-600 tabular-nums">
-                  {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(data.salePrice)}
+                  {formatPrice(data.salePrice)}
                 </span>
                 <span className="text-xs text-gray-400 line-through tabular-nums">
                   {formattedPrice}

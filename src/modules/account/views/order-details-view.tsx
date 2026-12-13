@@ -18,7 +18,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import StatusBadge from "@/components/shared/status-badge";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 export interface OrderItem {
   id: string;
@@ -220,12 +220,12 @@ export default function OrderDetailsView({ order }: OrderDetailsViewProps) {
                     <div className="flex items-center gap-2.5 mt-1 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
                       <span>QTY: {item.quantity}</span>
                       <span className="h-1 w-1 bg-gray-200 rounded-full" />
-                      <span>${item.price.toFixed(2)}</span>
+                      <span>{formatPrice(item.price)}</span>
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="font-bold text-gray-900 text-base">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatPrice((item.price * item.quantity))}
                     </div>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function OrderDetailsView({ order }: OrderDetailsViewProps) {
             <div className="space-y-4">
               <div className="flex justify-between text-gray-500 font-bold text-xs uppercase tracking-widest">
                 <span>Subtotal</span>
-                <span className="text-gray-900">${order.totalAmount.toFixed(2)}</span>
+                <span className="text-gray-900">{formatPrice(order.totalAmount)}</span>
               </div>
               <div className="flex justify-between text-gray-500 font-bold text-xs uppercase tracking-widest">
                 <span>Shipping</span>
@@ -255,7 +255,7 @@ export default function OrderDetailsView({ order }: OrderDetailsViewProps) {
                   Total
                 </span>
                 <span className="text-2xl font-bold tracking-tight text-gray-900">
-                  ${order.totalAmount.toFixed(2)}
+                  {formatPrice(order.totalAmount)}
                 </span>
               </div>
             </div>

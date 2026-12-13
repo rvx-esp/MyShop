@@ -17,7 +17,7 @@ import {
   MapPin,
   FileText,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { InvoiceActions } from "./invoice-actions";
 
 interface PageProps {
@@ -207,7 +207,7 @@ export default async function OrderConfirmationPage(props: PageProps) {
             <div className="flex justify-between items-start">
               <div>
                 <h1 className="text-3xl font-black text-indigo-600">GamzKit</h1>
-                <p className="text-xs text-gray-500 mt-1">Premium Mechanical Keyboards & Gear</p>
+                <p className="text-xs text-gray-500 mt-1">Esports Accessories & Gadgets</p>
               </div>
               <div className="text-right">
                 <h2 className="text-lg font-bold text-gray-900">INVOICE</h2>
@@ -267,7 +267,7 @@ export default async function OrderConfirmationPage(props: PageProps) {
                   </span>
                 </div>
                 <span className="text-sm font-bold text-gray-950 shrink-0">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  {formatPrice((item.price * item.quantity))}
                 </span>
               </div>
             ))}
@@ -277,34 +277,34 @@ export default async function OrderConfirmationPage(props: PageProps) {
           <div className="border-t border-dashed border-gray-200 pt-4 space-y-2.5 print:border-gray-300">
             <div className="flex justify-between text-sm text-gray-500">
               <span>Subtotal</span>
-              <span className="font-semibold text-gray-900">${subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-gray-900">{formatPrice(subtotal)}</span>
             </div>
 
             {order.discountAmount > 0 && (
               <div className="flex justify-between text-sm text-emerald-600 font-semibold">
                 <span>Discount</span>
-                <span>-${order.discountAmount.toFixed(2)}</span>
+                <span>-{formatPrice(order.discountAmount)}</span>
               </div>
             )}
 
             <div className="flex justify-between text-sm text-gray-500">
               <span>Shipping Charge</span>
               <span className="font-semibold text-gray-900">
-                {order.shippingAmount === 0 ? "Free" : `$${order.shippingAmount.toFixed(2)}`}
+                {order.shippingAmount === 0 ? "Free" : `${formatPrice(order.shippingAmount)}`}
               </span>
             </div>
 
             {order.taxAmount > 0 && (
               <div className="flex justify-between text-sm text-gray-500">
                 <span>VAT/Tax</span>
-                <span className="font-semibold text-gray-900">${order.taxAmount.toFixed(2)}</span>
+                <span className="font-semibold text-gray-900">{formatPrice(order.taxAmount)}</span>
               </div>
             )}
 
             <div className="flex justify-between items-end pt-3 border-t border-gray-100 mt-2 print:border-gray-200">
               <span className="text-base font-bold text-gray-900">Total Amount</span>
               <span className="text-2xl font-black text-indigo-600 print:text-gray-950">
-                ${order.totalAmount.toFixed(2)}
+                {formatPrice(order.totalAmount)}
               </span>
             </div>
           </div>

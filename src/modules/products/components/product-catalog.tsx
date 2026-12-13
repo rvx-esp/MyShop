@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useQueryState, useQueryStates, parseAsString, parseAsFloat } from "nuqs";
 import { useSession } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { Product } from "@/types/product";
 import ProductCard from "./product-card";
 import ProductRowCard from "./product-row-card";
@@ -285,7 +285,7 @@ const ProductCatalog = memo(({ products, showFilters = true }: ProductCatalogPro
             {(priceQuery.minPrice != null || priceQuery.maxPrice != null) && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 border border-gray-200/70">
                 <span>
-                  ${priceQuery.minPrice ?? 0} - {priceQuery.maxPrice ? `$${priceQuery.maxPrice}` : "$2000+"}
+                  {formatPrice(priceQuery.minPrice ?? 0)} - {priceQuery.maxPrice ? formatPrice(priceQuery.maxPrice) : `${formatPrice(200000)}+`}
                 </span>
                 <button
                   onClick={() => setPriceQuery({ minPrice: null, maxPrice: null })}

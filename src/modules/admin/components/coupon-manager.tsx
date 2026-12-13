@@ -16,7 +16,7 @@ import {
   Copy,
 } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { 
   getCoupons, 
   createCoupon, 
@@ -392,14 +392,14 @@ export default function CouponManager({ initialCoupons }: CouponManagerProps) {
                   className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-xs focus:bg-white dark:focus:bg-gray-900 focus:border-indigo-500 outline-none"
                 >
                   <option value="PERCENTAGE">Percentage (%)</option>
-                  <option value="FIXED">Fixed Amount ($)</option>
+                  <option value="FIXED">Fixed Amount (৳)</option>
                 </select>
               </div>
 
               {/* Value */}
               <div>
                 <label className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1 block">
-                  Value ({newCoupon.type === "PERCENTAGE" ? "%" : "$"})
+                  Value ({newCoupon.type === "PERCENTAGE" ? "%" : "৳"})
                 </label>
                 <input
                   type="number"
@@ -571,7 +571,7 @@ export default function CouponManager({ initialCoupons }: CouponManagerProps) {
                               {coupon.type}
                             </span>
                             <span className="font-bold text-gray-900 dark:text-white text-xs sm:text-sm">
-                              {coupon.type === "PERCENTAGE" ? `${coupon.value}% OFF` : `$${coupon.value} OFF`}
+                              {coupon.type === "PERCENTAGE" ? `${coupon.value}% OFF` : `${formatPrice(coupon.value)} OFF`}
                             </span>
                           </div>
                         </td>

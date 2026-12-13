@@ -19,7 +19,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { deleteOrders } from "@/modules/admin/actions";
 import OrderStatusSelector from "./order-status-selector";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 
 interface OrderWithUser {
   id: string;
@@ -277,7 +277,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   </td>
                   <td className="px-6 py-5">
                     <span className="text-sm font-black text-indigo-600">
-                      ${order.totalAmount.toFixed(2)}
+                      {formatPrice(order.totalAmount)}
                     </span>
                   </td>
                   <td className="px-6 py-5">

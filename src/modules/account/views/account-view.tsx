@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -297,7 +298,7 @@ export default function AccountView({
           </div>
           <div className="mt-3">
             <span className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-              ${totalSpent.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {formatPrice(totalSpent)}
             </span>
             <span className="block text-[11px] text-gray-400 font-medium mt-0.5">
               Lifetime purchases
@@ -377,7 +378,7 @@ export default function AccountView({
                     <div className="sm:text-right">
                       <span className="text-xs text-gray-400 block">Total</span>
                       <span className="text-sm sm:text-base font-extrabold text-gray-900">
-                        ${order.totalAmount.toFixed(2)}
+                        {formatPrice(order.totalAmount)}
                       </span>
                     </div>
 
@@ -521,7 +522,7 @@ export default function AccountView({
                             {item.name}
                           </h4>
                           <p className="text-xs text-gray-500 font-semibold mt-0.5">
-                            ${item.price.toFixed(2)}
+                            {formatPrice(item.price)}
                           </p>
                         </div>
                       </div>
