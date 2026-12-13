@@ -1,7 +1,8 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma";
-import { sendPasswordResetEmail } from "./email";
+import { emailOTP } from "better-auth/plugins";
+import { sendPasswordResetOtp, OTP_LENGTH, OTP_MINUTES } from "./email";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -22,11 +23,22 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: true,
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url }) => {
-      // not awaited, so response time does not reveal whether the account exists
-      void sendPasswordResetEmail(user.email, url);
-    },
   },
+  // Password reset by emailed OTP. The plugin's other OTP flows are switched off.
+  plugins: [
+    emailOTP({
+      otpLength: OTP_LENGTH,
+      expiresIn: OTP_MINUTES * 60,
+      allowedAttempts: 3,
+      storeOTP: "hashed",
+      disableSignUp: true,
+      sendVerificationOTP: async ({ email, otp, type }) => {
+        // not awaited, so response time does not reveal whether the account exists
+        if (type === "forget-password") void sendPasswordResetOtp(email, otp);
+      },
+    }),
+  ],
+  disabledPaths: ["/sign-in/email-otp", "/email-otp/verify-email", "/email-otp/check-verification-otp"],
   // 2. Social Providers
   socialProviders: {
     github: {

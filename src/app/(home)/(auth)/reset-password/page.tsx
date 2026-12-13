@@ -11,21 +11,22 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const newPassword = String(data.get("password"));
-    const token = new URLSearchParams(window.location.search).get("token");
+    const email = new URLSearchParams(window.location.search).get("email");
+    const otp = String(data.get("otp")).trim();
     if (newPassword !== data.get("confirm")) return setError("Passwords do not match.");
-    if (!token) return setError("This reset link is invalid or expired.");
+    if (!email) return setError("Please request a new OTP from the forgot password page.");
 
     setStatus("saving");
     setError("");
-    const res = await fetch("/api/auth/reset-password", {
+    const res = await fetch("/api/auth/email-otp/reset-password", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ newPassword, token }),
+      body: JSON.stringify({ email, otp, password: newPassword }),
     }).catch(() => null);
 
     if (res?.ok) return setStatus("done");
     setStatus("idle");
-    setError("Could not reset the password. The link may have expired.");
+    setError("Could not reset the password. The OTP may be wrong or expired.");
   }
 
   const input = "w-full h-11 rounded-xl border border-gray-200 px-4 text-sm outline-none focus:border-indigo-500";
@@ -40,12 +41,17 @@ export default function ResetPasswordPage() {
           </p>
         ) : (
           <form onSubmit={onSubmit} className="space-y-3">
+            <p className="text-sm text-gray-500">
+              If an account exists for your email, we sent it a 6-digit OTP. It expires in 5 minutes.
+            </p>
+            <input className={`${input} tracking-[0.5em] text-center`} name="otp" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required placeholder="OTP" />
             <input className={input} type="password" name="password" minLength={8} required placeholder="New password" />
             <input className={input} type="password" name="confirm" minLength={8} required placeholder="Confirm password" />
             {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
             <button disabled={status === "saving"} className="w-full h-11 rounded-xl bg-indigo-600 text-white font-semibold disabled:opacity-60">
               {status === "saving" ? "Saving..." : "Reset password"}
             </button>
+          <Link href="/forgot-password" className="block text-center text-sm text-indigo-600 underline">Send a new OTP</Link>
           </form>
         )}
       </div>

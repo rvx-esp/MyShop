@@ -1,5 +1,7 @@
 import { formatPrice } from "@/lib/utils";
 import { logger } from "./logger";
+import { otpEmailHtml } from "./otp-email";
+import { EMAIL_ASSETS } from "./email-assets";
 
 const FROM = {
   orders: () => process.env.EMAIL_FROM_ORDERS || "GamzKit <orders@gamzkit.com>",
@@ -9,7 +11,11 @@ const FROM = {
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-async function deliver(mail: { from: string; to: string; subject: string; html: string; reply_to?: string }) {
+async function deliver(mail: {
+  from: string; to: string; subject: string; html: string;
+  reply_to?: string;
+  attachments?: { filename: string; content: string; content_id: string }[];
+}) {
   if (!process.env.RESEND_API_KEY) {
     logger.warn(`[Email] RESEND_API_KEY not set, not sent: ${mail.subject}`);
     return false;
@@ -31,15 +37,22 @@ async function deliver(mail: { from: string; to: string; subject: string; html: 
   }
 }
 
-// Replace the markup here to use your own forgot-password template.
-export function sendPasswordResetEmail(to: string, url: string) {
+export const OTP_LENGTH = 6;
+export const OTP_MINUTES = 5;
+
+export function sendPasswordResetOtp(to: string, otp: string) {
+  if (!process.env.RESEND_API_KEY && process.env.NODE_ENV !== "production") {
+    console.log(`[DEV] Password reset OTP for ${to}: ${otp}`);
+  }
+  const html = otpEmailHtml(otp, OTP_MINUTES);
   return deliver({
     from: FROM.support(),
     to,
-    subject: "Reset your GamzKit password",
-    html: `<p>Click the link below to set a new password. It expires in 1 hour.</p>
-<p><a href="${escapeHtml(url)}">Reset password</a></p>
-<p>If you did not ask for this, ignore this email.</p>`,
+    subject: "Your GAMZKIT password reset OTP",
+    html,
+    attachments: Object.entries(EMAIL_ASSETS)
+      .filter(([name]) => html.includes(`cid:${name}"`))
+      .map(([name, content]) => ({ filename: `${name}.png`, content, content_id: name })),
   });
 }
 

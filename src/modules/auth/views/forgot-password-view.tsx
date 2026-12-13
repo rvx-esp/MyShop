@@ -32,24 +32,15 @@ export default function ForgotPasswordView() {
     setIsLoading(true);
 
     try {
-      await fetch("/api/auth/request-password-reset", {
+      const res = await fetch("/api/auth/forget-password/email-otp", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: data.email,
-          redirectTo: "/reset-password",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.email }),
       });
-      setSubmittedEmail(data.email);
-      setIsSubmitted(true);
-      toast.success("Instructions processed!");
+      if (!res.ok) throw new Error();
+      window.location.assign(`/reset-password?email=${encodeURIComponent(data.email)}`);
     } catch {
-      // Still show success to prevent account enumeration / reconnaissance attacks
-      setSubmittedEmail(data.email);
-      setIsSubmitted(true);
-    } finally {
+      toast.error("Could not send the OTP. Please try again in a minute.");
       setIsLoading(false);
     }
   };
