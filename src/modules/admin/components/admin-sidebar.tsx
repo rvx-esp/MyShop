@@ -19,7 +19,7 @@ import {
   Paintbrush,
   Mail,
   Star,
-  RotateCcw,
+  MessageSquare,
   X,
   ClipboardList,
   Image as ImageIcon,
@@ -76,12 +76,6 @@ const sidebarGroups: {
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {
-        title: "Returns",
-        href: "/admin/returns",
-        icon: RotateCcw,
-        roles: ["SUPER_ADMIN", "MANAGER"],
-      },
-      {
         title: "Abandoned Carts",
         href: "/admin/abandoned-carts",
         icon: ShoppingBag,
@@ -119,6 +113,12 @@ const sidebarGroups: {
         title: "Coupons",
         icon: Ticket,
         href: "/admin/coupons",
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Messages",
+        icon: MessageSquare,
+        href: "/admin/messages",
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {

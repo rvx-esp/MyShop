@@ -43,7 +43,7 @@ export async function proxy(request: NextRequest) {
     const isAuthAction =
       pathname.startsWith("/api/auth/sign-in") ||
       pathname.startsWith("/api/auth/sign-up") ||
-      pathname.startsWith("/api/auth/forget-password") ||
+      pathname.startsWith("/api/auth/request-password-reset") ||
       pathname.startsWith("/api/auth/reset-password");
 
     if (isAuthAction) {

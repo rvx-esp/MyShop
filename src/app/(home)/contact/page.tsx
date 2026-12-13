@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send, MessageSquare, Clock, CheckCircle } from "lucide-react";
+import { Mail, Send, MessageSquare, Clock, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
+import { sendContactMessage } from "@/modules/contact/actions";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
@@ -22,11 +23,14 @@ export default function ContactPage() {
     }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      toast.success("Thank you! Your message has been sent successfully.");
-    }, 800);
+    sendContactMessage(formData)
+      .then((result) => {
+        if (!result.success) return toast.error(result.error);
+        setSubmitted(true);
+        toast.success("Thank you! Your message has been sent.");
+      })
+      .catch(() => toast.error("Could not send your message. Please try again."))
+      .finally(() => setLoading(false));
   };
 
   return (
@@ -43,7 +47,7 @@ export default function ContactPage() {
             Contact Support & Sales
           </h1>
           <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto font-medium">
-            Have questions about custom keyboards, mice, or order status? Send us a message and our gear experts will reply promptly.
+            Have questions about esports accessories, gadgets, or order status? Send us a message and our gear experts will reply promptly.
           </p>
         </div>
 
@@ -70,27 +74,6 @@ export default function ContactPage() {
 
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900">Call Us</h3>
-                    <p className="text-gray-500">+1 (555) 234-GEAR</p>
-                    <p className="text-xs text-gray-400">Mon - Fri (9:00 AM - 6:00 PM EST)</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
-                    <MapPin size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900">Headquarters</h3>
-                    <p className="text-gray-500">100 Tech Hub Way, Suite 500, San Francisco, CA 94107</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
                     <Clock size={20} />
                   </div>
                   <div>
@@ -112,7 +95,7 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-2xl font-black text-gray-900">Message Received!</h3>
                   <p className="text-sm text-gray-500 max-w-md mx-auto">
-                    Thank you for reaching out. One of our support representatives will respond to your email within 2-4 business hours.
+                    Thank you for reaching out. One of our support representatives will reply to your email soon.
                   </p>
                   <button
                     onClick={() => {

@@ -1,6 +1,60 @@
 import { formatPrice } from "@/lib/utils";
 import { logger } from "./logger";
 
+const FROM = {
+  orders: () => process.env.EMAIL_FROM_ORDERS || "GamzKit <orders@gamzkit.com>",
+  support: () => process.env.EMAIL_FROM_SUPPORT || "GamzKit <support@gamzkit.com>",
+};
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+async function deliver(mail: { from: string; to: string; subject: string; html: string; reply_to?: string }) {
+  if (!process.env.RESEND_API_KEY) {
+    logger.warn(`[Email] RESEND_API_KEY not set, not sent: ${mail.subject}`);
+    return false;
+  }
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({ ...mail, to: [mail.to] }),
+    });
+    if (!res.ok) logger.error(`[Email] Resend rejected (${res.status}): ${await res.text()}`);
+    return res.ok;
+  } catch (error) {
+    logger.error("[Email] Send failed", error);
+    return false;
+  }
+}
+
+// Replace the markup here to use your own forgot-password template.
+export function sendPasswordResetEmail(to: string, url: string) {
+  return deliver({
+    from: FROM.support(),
+    to,
+    subject: "Reset your GamzKit password",
+    html: `<p>Click the link below to set a new password. It expires in 1 hour.</p>
+<p><a href="${escapeHtml(url)}">Reset password</a></p>
+<p>If you did not ask for this, ignore this email.</p>`,
+  });
+}
+
+export async function sendContactEmail(m: { name: string; email: string; subject: string; message: string }) {
+  const to = process.env.SUPPORT_INBOX;
+  if (!to) return false;
+  return deliver({
+    from: FROM.support(),
+    to,
+    reply_to: m.email,
+    subject: `[Contact] ${m.subject || m.name}`,
+    html: `<p><b>${escapeHtml(m.name)}</b> (${escapeHtml(m.email)})</p><p style="white-space:pre-wrap">${escapeHtml(m.message)}</p>`,
+  });
+}
+
 export interface InvoiceEmailOptions {
   toEmail: string;
   customerName: string;
@@ -23,7 +77,7 @@ export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promi
     .map(
       (item) => `
     <tr>
-      <td style="padding: 8px; border-bottom: 1px solid #eee;">${item.name}</td>
+      <td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(item.name)}</td>
       <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: center;">${item.quantity}</td>
       <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;">${formatPrice((item.price * item.quantity))}</td>
     </tr>`
@@ -35,7 +89,7 @@ export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promi
     <h2 style="color: #4f46e5; margin-bottom: 4px;">GamzKit - Order Confirmation</h2>
     <p style="color: #666; font-size: 14px; margin-top: 0;">Order #${orderNumber}</p>
     
-    <p>Hi <strong>${customerName}</strong>,</p>
+    <p>Hi <strong>${escapeHtml(customerName)}</strong>,</p>
     <p>Thank you for your order at GamzKit! We have received your order and are processing it.</p>
     
     <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
@@ -69,24 +123,12 @@ export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promi
   try {
     logger.info(`[Email Service] Prepared Invoice Email for ${toEmail} (Order #${orderNumber})`);
     
-    // In production, this integrates with SMTP transport / Resend API / SendGrid.
-    if (process.env.RESEND_API_KEY) {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-          from: "GamzKit <orders@gamzkit.com>",
-          to: [toEmail],
-          subject: `Your GamzKit Invoice #${orderNumber}`,
-          html: emailHtml,
-        }),
-      });
-    }
-
-    return true;
+    return await deliver({
+      from: FROM.orders(),
+      to: toEmail,
+      subject: `Your GamzKit Invoice #${orderNumber}`,
+      html: emailHtml,
+    });
   } catch (error) {
     logger.error("Failed to send order invoice email:", error);
     return false;

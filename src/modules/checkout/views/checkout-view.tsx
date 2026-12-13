@@ -40,8 +40,7 @@ const checkoutSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
   phone: z
     .string()
-    .min(7, "Valid phone number required")
-    .regex(/^[0-9+\-\s()]{7,20}$/, "Valid phone number required"),
+    .regex(/^(\+?88[\s-]?)?01[3-9]\d{2}[\s-]?\d{6}$/, "Valid Bangladeshi mobile number required"),
   email: z.string().email("Valid email is required"),
   address: z.string().min(10, "Full shipping address is required"),
 });

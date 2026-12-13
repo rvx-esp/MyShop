@@ -56,7 +56,7 @@ export default function AddressView({ addresses }: { addresses: Address[] }) {
         street: address.street,
         city: address.city,
         zip: address.zip,
-        country: address.country || "United States",
+        country: address.country || "Bangladesh",
         isDefault: address.isDefault,
         state: address.state ?? "",
         type: (address.type as "HOME" | "WORK") || "HOME",
@@ -228,7 +228,7 @@ function AddressCard({
           {address.state && (
             <span className="text-xs text-gray-400">{address.state}, </span>
           )}{" "}
-          {address.country || "United States"}
+          {address.country || "Bangladesh"}
         </p>
       </div>
 
@@ -262,7 +262,7 @@ function AddressModal({ isOpen, onClose, initialData }: AddressModalProps) {
       city: "",
       state: "",
       zip: "",
-      country: "United States",
+      country: "Bangladesh",
       type: "HOME",
       isDefault: false,
     },

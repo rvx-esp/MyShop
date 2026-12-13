@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { authRatelimit } from "@/lib/ratelimit";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -38,8 +39,8 @@ const placeOrderSchema = z.object({
   fullName: z.string().min(2),
   phone: z
     .string()
-    .min(7)
-    .regex(/^[0-9+\-\s()]{7,20}$/, "Valid phone number required"),
+    .transform((v) => v.replace(/[\s()-]/g, ""))
+    .pipe(z.string().regex(/^(\+?88)?01[3-9]\d{8}$/, "Valid Bangladeshi mobile number required")),
   address: z.string().min(10),
   email: z.string().email("Valid email is required"),
 });
@@ -111,6 +112,18 @@ export async function placeOrder(
     });
 
     const user = session?.user;
+
+    // Limit COD only: a Stripe customer has already paid by this point.
+    if (paymentMethod === "cod") {
+      let allowed = true;
+      try {
+        const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+        allowed = (await authRatelimit.limit(`cod:${ip}`)).success;
+      } catch {
+        // Upstash not configured
+      }
+      if (!allowed) throw new Error("Too many orders. Please try again in a few minutes.");
+    }
 
     const totals = await computeOrderTotals({
       items: validatedCartItems,
@@ -210,9 +223,9 @@ export async function saveCheckoutAddress(data: {
         name: data.fullName,
         phone: data.phone,
         street: data.address,
-        city: "Main",
-        zip: "00000",
-        country: "United States",
+        city: "-",
+        zip: "-",
+        country: "Bangladesh",
         isDefault: count === 0,
         type: "HOME",
       },

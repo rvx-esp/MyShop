@@ -16,7 +16,7 @@ export const addressSchema = z.object({
   state: z.union([z.string(), z.null(), z.undefined(), z.literal("")]),
 
   zip: z.string().min(3, "Invalid ZIP code"),
-  country: z.string().default("United States"),
+  country: z.string().default("Bangladesh"),
 
   type: z.enum(["HOME", "WORK"]).default("HOME"),
   isDefault: z.boolean().default(false),

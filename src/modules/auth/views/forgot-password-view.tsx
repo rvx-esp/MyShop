@@ -32,7 +32,7 @@ export default function ForgotPasswordView() {
     setIsLoading(true);
 
     try {
-      await fetch("/api/auth/forget-password", {
+      await fetch("/api/auth/request-password-reset", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
