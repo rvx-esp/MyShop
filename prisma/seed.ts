@@ -204,7 +204,7 @@ async function main() {
     where: { id: "general" },
     create: {
       id: "general",
-      topBarText: "🚀 Welcome to GamzKit - Your Premium Gear Shop!",
+      topBarText: "🚀 Welcome to GamzKit - Esports Accessories & Gadgets",
       topBarActive: true,
       maintenanceMode: false,
     },
@@ -216,7 +216,7 @@ async function main() {
     data: [
       {
         title: "Ultimate Mechanical Experience",
-        subtitle: "Premium Keyboards for Enthusiasts",
+        subtitle: "Esports Accessories & Gadgets",
         image: "/hero-keyboard.png",
         order: 1,
       },
@@ -251,7 +251,7 @@ async function main() {
         const createdAt = new Date();
         createdAt.setDate(createdAt.getDate() - dayOffset);
         createdAt.setHours(10 + k * 3, 15, 0, 0);
-        const orderNumber = `IG25DEMO${dayOffset}${k}${Date.now().toString().slice(-4)}`;
+        const orderNumber = `GK25DEMO${dayOffset}${k}${Date.now().toString().slice(-4)}`;
         await prisma.order.create({
           data: {
             orderNumber: `${orderNumber}${Math.floor(Math.random() * 900 + 100)}`,

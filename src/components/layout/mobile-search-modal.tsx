@@ -20,12 +20,10 @@ interface SearchResult {
 }
 
 const TRENDING_SEARCHES = [
-  "Mechanical Keyboard",
-  "Custom Switches",
-  "Wireless Mouse",
-  "Desk Mat",
-  "Keycaps",
-  "Gaming Headset",
+  "Finger Sleeve",
+  "Phone Cooler",
+  "Gaming Trigger",
+  "Earphones",
 ];
 
 export default function MobileSearchModal() {

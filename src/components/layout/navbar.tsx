@@ -296,7 +296,7 @@ export default function Navbar({ initialCategories = [] }: { initialCategories?:
                     }}
                     onKeyDown={handleSearchKeyDown}
                     onFocus={() => searchQuery.length >= 2 && setShowResults(true)}
-                    placeholder="Search gadgets (e.g. Mechanical Keyboard)..."
+                    placeholder="Search gadgets (e.g. Phone Cooler)..."
                     className="w-full bg-gray-50 border border-gray-100 text-gray-900 text-sm rounded-2xl pl-12 pr-4 py-2.5 focus:bg-white focus:border-indigo-200 focus:outline-none focus:ring-4 focus:ring-indigo-50/50 transition-all duration-500"
                   />
                   <Search

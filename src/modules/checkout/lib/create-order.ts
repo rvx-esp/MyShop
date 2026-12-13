@@ -195,7 +195,7 @@ async function generateUniqueOrderNumber(
   const year = new Date().getFullYear().toString().slice(-2);
 
   for (let attempt = 0; attempt < 5; attempt++) {
-    const candidate = `IG${year}${randomBytes(6).toString("hex").toUpperCase()}`;
+    const candidate = `GK${year}${randomBytes(6).toString("hex").toUpperCase()}`;
     const clash = await tx.order.findUnique({ where: { orderNumber: candidate } });
     if (!clash) return candidate;
   }

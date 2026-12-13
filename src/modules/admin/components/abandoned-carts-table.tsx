@@ -46,106 +46,10 @@ interface AbandonedCartsTableProps {
   data: AbandonedCart[];
 }
 
-// Fallback demo abandoned carts if DB is clean
-const demoAbandonedCarts: AbandonedCart[] = [
-  {
-    userId: "demo_usr_01",
-    userName: "Alex Morgan",
-    userEmail: "alex.morgan@gmail.com",
-    userPhone: "+1 (555) 381-9921",
-    itemsCount: 2,
-    totalAmount: 289.0,
-    lastActive: new Date(Date.now() - 1000 * 60 * 45), // 45m ago
-    items: [
-      {
-        productId: "prod_1",
-        productName: "Keychron Q1 Pro Wireless Custom Mechanical Keyboard",
-        price: 199.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&auto=format&fit=crop&q=60",
-      },
-      {
-        productId: "prod_2",
-        productName: "Gateron Oil King Linear Switches (110 Pcs)",
-        price: 90.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=60",
-      },
-    ],
-  },
-  {
-    userId: "demo_usr_02",
-    userName: "David Chen",
-    userEmail: "d.chen@outlook.com",
-    userPhone: "+1 (555) 749-1823",
-    itemsCount: 1,
-    totalAmount: 145.0,
-    lastActive: new Date(Date.now() - 1000 * 60 * 60 * 3), // 3h ago
-    items: [
-      {
-        productId: "prod_3",
-        productName: "GMK Laser Custom Keycap Set (Cherry Profile)",
-        price: 145.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500&auto=format&fit=crop&q=60",
-      },
-    ],
-  },
-  {
-    userId: "demo_usr_03",
-    userName: "Emma Watson",
-    userEmail: "emma.w@techmail.io",
-    userPhone: null,
-    itemsCount: 3,
-    totalAmount: 412.0,
-    lastActive: new Date(Date.now() - 1000 * 60 * 60 * 18), // 18h ago
-    items: [
-      {
-        productId: "prod_4",
-        productName: "Zoom75 Wireless Keyboard Kit (E-White)",
-        price: 260.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&auto=format&fit=crop&q=60",
-      },
-      {
-        productId: "prod_5",
-        productName: "Durock V2 Screw-in Stabilizers (Smokey)",
-        price: 32.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=60",
-      },
-      {
-        productId: "prod_6",
-        productName: "Custom Coiled Aviator Cable (Laser Purple)",
-        price: 120.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500&auto=format&fit=crop&q=60",
-      },
-    ],
-  },
-  {
-    userId: "demo_usr_04",
-    userName: "Liam Bennett",
-    userEmail: "liam.bennett@yahoo.com",
-    userPhone: "+1 (555) 902-3341",
-    itemsCount: 1,
-    totalAmount: 79.0,
-    lastActive: new Date(Date.now() - 1000 * 60 * 60 * 36), // 1.5 days ago
-    items: [
-      {
-        productId: "prod_7",
-        productName: "Akko 5075B Plus RGB Mechanical Keyboard",
-        price: 79.0,
-        quantity: 1,
-        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&auto=format&fit=crop&q=60",
-      },
-    ],
-  },
-];
 
 export function AbandonedCartsTable({ data: initialData }: AbandonedCartsTableProps) {
   const carts = useMemo(() => {
-    return initialData && initialData.length > 0 ? initialData : demoAbandonedCarts;
+    return initialData ?? [];
   }, [initialData]);
 
   const [search, setSearch] = useState("");

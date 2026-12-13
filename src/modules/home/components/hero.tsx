@@ -114,7 +114,7 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
             Elevate Your Setup With Precision Gear
           </h1>
           <p className="mt-3 text-xs sm:text-sm md:text-base text-gray-300 max-w-xl">
-            Custom mechanical keyboards, ultra-light wireless mice, and audiophile sound.
+            Esports accessories and gadgets for every gamer.
           </p>
           <Link
             href="/products"

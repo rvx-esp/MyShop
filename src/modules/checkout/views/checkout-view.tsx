@@ -547,7 +547,7 @@ function CheckoutContent({
                         "w-full rounded-xl border-gray-200 border bg-gray-50/30 pl-11 pr-4 py-3 text-sm outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all",
                         form.formState.errors.phone && "border-red-500"
                       )}
-                      placeholder="+1 (555) 234-5678"
+                      placeholder="01712345678"
                     />
                   </div>
                   {form.formState.errors.phone && (
@@ -626,7 +626,7 @@ function CheckoutContent({
                       "w-full rounded-xl border-gray-200 border bg-gray-50/30 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all resize-none",
                       form.formState.errors.address && "border-red-500"
                     )}
-                    placeholder="123 Market St, Suite 400, San Francisco, CA 94103"
+                    placeholder="House 12, Road 5, Dhanmondi, Dhaka"
                   />
                   {form.formState.errors.address && (
                     <p

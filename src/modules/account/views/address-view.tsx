@@ -325,7 +325,7 @@ function AddressModal({ isOpen, onClose, initialData }: AddressModalProps) {
               <input
                 {...form.register("phone")}
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-indigo-500 outline-none"
-                placeholder="+1 (555) 234-5678"
+                placeholder="01712345678"
               />
               {form.formState.errors.phone && (
                 <p className="text-red-500 text-xs ml-1">
@@ -360,7 +360,7 @@ function AddressModal({ isOpen, onClose, initialData }: AddressModalProps) {
               <input
                 {...form.register("city")}
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-indigo-500 outline-none"
-                placeholder="San Francisco"
+                placeholder="Dhaka"
               />
               {form.formState.errors.city && (
                 <p className="text-red-500 text-xs ml-1">

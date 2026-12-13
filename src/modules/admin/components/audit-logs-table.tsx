@@ -47,93 +47,10 @@ export interface AuditLogsTableProps {
   data?: AuditLog[] | null;
 }
 
-// Fallback demo audit trail if DB is currently clean
-const demoAuditLogs: AuditLog[] = [
-  {
-    id: "log_01",
-    adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
-    action: "UPDATE_PRODUCT",
-    entityType: "PRODUCT",
-    entityId: "prod_keychron_q1_pro",
-    details: "Updated stock from 12 to 24 and set sale price to 189.00৳",
-    createdAt: new Date(Date.now() - 1000 * 60 * 18), // 18 mins ago
-  },
-  {
-    id: "log_02",
-    adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
-    action: "APPROVE_RETURN",
-    entityType: "RETURN",
-    entityId: "ret_99214_case",
-    details: "Approved return request #RET-99214 for customer John Doe (149.00৳)",
-    createdAt: new Date(Date.now() - 1000 * 60 * 45), // 45 mins ago
-  },
-  {
-    id: "log_03",
-    adminId: "admin_02",
-    admin: { name: "Sarah Jenkins", email: "sarah@gamzkit.com" },
-    action: "CREATE_COUPON",
-    entityType: "COUPON",
-    entityId: "cpn_flash_weekend",
-    details: "Created coupon code 'FLASH25' with 25% discount, expiry 30 days",
-    createdAt: new Date(Date.now() - 1000 * 60 * 120), // 2 hours ago
-  },
-  {
-    id: "log_04",
-    adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
-    action: "UPDATE_ORDER_STATUS",
-    entityType: "ORDER",
-    entityId: "ord_884920",
-    details: "Changed status from PROCESSING to SHIPPED. Tracking added.",
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5), // 5 hours ago
-  },
-  {
-    id: "log_05",
-    adminId: "admin_02",
-    admin: { name: "Sarah Jenkins", email: "sarah@gamzkit.com" },
-    action: "UPDATE_APPEARANCE",
-    entityType: "APPEARANCE",
-    entityId: "theme_hero_slide_01",
-    details: "Replaced slide 1 banner image and updated headline copy.",
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 14), // 14 hours ago
-  },
-  {
-    id: "log_06",
-    adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
-    action: "DELETE_COUPON",
-    entityType: "COUPON",
-    entityId: "cpn_old_winter_sale",
-    details: "Deleted expired coupon campaign 'WINTER10'",
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 28), // 1 day ago
-  },
-  {
-    id: "log_07",
-    adminId: "admin_03",
-    admin: { name: "Alex Rivera", email: "alex@gamzkit.com" },
-    action: "UPDATE_CUSTOMER_ROLE",
-    entityType: "USER",
-    entityId: "usr_customer_8471",
-    details: "Assigned staff role to customer profile alex.rivera@team.com",
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48), // 2 days ago
-  },
-  {
-    id: "log_08",
-    adminId: "admin_01",
-    admin: { name: "Rakib Hassan", email: "admin@gamzkit.com" },
-    action: "REFUND_ORDER",
-    entityType: "ORDER",
-    entityId: "ord_771924",
-    details: "Issued partial refund of 45.00৳ via Stripe settlement",
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 72), // 3 days ago
-  },
-];
 
 export function AuditLogsTable({ data: initialData }: AuditLogsTableProps) {
   const logs = useMemo(() => {
-    return initialData && initialData.length > 0 ? initialData : demoAuditLogs;
+    return initialData ?? [];
   }, [initialData]);
 
   // Filters State

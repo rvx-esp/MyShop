@@ -26,7 +26,7 @@ type PaymentMethodInput = "cod" | "stripe" | "bkash" | "nagad";
 export async function generateOrderNumber() {
   const year = new Date().getFullYear().toString().slice(-2);
   const random = randomBytes(6).toString("hex").toUpperCase();
-  return `IG${year}${random}`;
+  return `GK${year}${random}`;
 }
 
 interface PlaceOrderFormData {

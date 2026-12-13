@@ -230,7 +230,7 @@ function GeneralInfoForm({ user }: ProfileFormProps) {
                 type="tel"
                 inputMode="tel"
                 className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold transition-all duration-200 bg-gray-50/30 text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none"
-                placeholder="+1 (555) 234-5678"
+                placeholder="01712345678"
               />
             </div>
             {form.formState.errors.phone && (

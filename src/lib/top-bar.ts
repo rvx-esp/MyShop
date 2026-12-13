@@ -37,7 +37,7 @@ export const TOP_BAR_BG_PRESETS = [
 
 export const DEFAULT_TOP_BAR_CONFIG: TopBarConfig = {
   mode: "utility",
-  phone: "+1 (555) 234-4327",
+  phone: "+8801581909709",
   email: "support@gamzkit.com",
   centerText: "",
   centerLink: "",

@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     template: "%s | GamzKit",
   },
   description:
-    "Explore GamzKit for premium mechanical keyboards, high-performance gaming mice, and professional desk accessories. Level up your productivity setup.",
+    "Shop esports accessories and gadgets at GamzKit.",
   keywords: [
-    "mechanical keyboards",
+    "esports accessories",
     "gaming gear",
-    "custom keyboards",
+    "gaming gadgets",
     "GamzKit",
-    "productivity setup",
-    "audiophile gear",
+    "mobile gaming",
+    "Bangladesh",
   ],
   authors: [{ name: "GamzKit Team" }],
   creator: "GamzKit",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "GamzKit",
     title: "GamzKit | Esports Accessories & Gadgets",
     description:
-      "Premium selection of mechanical keyboards and high-performance gear for enthusiasts.",
+      "Esports accessories and gadgets for gamers.",
     images: [
       {
         url: "/og.png",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GamzKit | Esports Accessories & Gadgets",
     description:
-      "Premium selection of mechanical keyboards and high-performance gear.",
+      "Esports accessories and gadgets for gamers.",
     images: ["/og.png"],
   },
   robots: {
