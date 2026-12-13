@@ -24,6 +24,7 @@ interface CategoryPageProps {
     minPrice?: string;
     maxPrice?: string;
     sort?: string;
+    page?: string;
   }>;
 }
 

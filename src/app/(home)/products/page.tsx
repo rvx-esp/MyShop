@@ -13,6 +13,7 @@ export default async function page({
     minPrice?: string;
     maxPrice?: string;
     sort?: string;
+    page?: string;
   }>;
 }) {
   const params = await searchParams;

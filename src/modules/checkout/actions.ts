@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { authRatelimit } from "@/lib/ratelimit";
+import { BD_PHONE, TRX_ID, normalizePhone } from "@/lib/validation";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -20,7 +21,7 @@ interface CartItemInput {
   image?: string | null;
 }
 
-type PaymentMethodInput = "cod" | "stripe";
+type PaymentMethodInput = "cod" | "stripe" | "bkash" | "nagad";
 
 export async function generateOrderNumber() {
   const year = new Date().getFullYear().toString().slice(-2);
@@ -39,8 +40,8 @@ const placeOrderSchema = z.object({
   fullName: z.string().min(2),
   phone: z
     .string()
-    .transform((v) => v.replace(/[\s()-]/g, ""))
-    .pipe(z.string().regex(/^(\+?88)?01[3-9]\d{8}$/, "Valid Bangladeshi mobile number required")),
+    .transform(normalizePhone)
+    .pipe(z.string().regex(BD_PHONE, "Valid Bangladeshi mobile number required")),
   address: z.string().min(10),
   email: z.string().email("Valid email is required"),
 });
@@ -102,6 +103,7 @@ export async function placeOrder(
   paymentIntentId?: string,
   couponCode?: string,
   shippingZoneId?: string,
+  transactionId?: string,
 ) {
   try {
     const validatedForm = placeOrderSchema.parse(formData);
@@ -114,7 +116,7 @@ export async function placeOrder(
     const user = session?.user;
 
     // Limit COD only: a Stripe customer has already paid by this point.
-    if (paymentMethod === "cod") {
+    if (paymentMethod !== "stripe") {
       let allowed = true;
       try {
         const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
@@ -132,7 +134,21 @@ export async function placeOrder(
       userId: user?.id ?? null,
     });
 
-    const dbPaymentMethod = paymentMethod === "cod" ? "COD" : "STRIPE";
+    const dbPaymentMethod = z
+      .enum(["cod", "stripe", "bkash", "nagad"])
+      .transform((m) => m.toUpperCase() as "COD" | "STRIPE" | "BKASH" | "NAGAD")
+      .parse(paymentMethod);
+
+    // Send Money: recorded as PENDING until an admin checks the Transaction ID.
+    let trxId: string | null = null;
+    if (dbPaymentMethod === "BKASH" || dbPaymentMethod === "NAGAD") {
+      const enabled = process.env[`NEXT_PUBLIC_${dbPaymentMethod}_NUMBER`];
+      trxId = (transactionId ?? "").trim().toUpperCase();
+      if (!enabled || !TRX_ID.test(trxId)) throw new Error("Enter a valid Transaction ID");
+      if (await prisma.order.findUnique({ where: { transactionId: trxId }, select: { id: true } })) {
+        throw new Error("This Transaction ID has already been used");
+      }
+    }
     let isPaid = false;
 
     if (dbPaymentMethod === "STRIPE") {
@@ -166,24 +182,27 @@ export async function placeOrder(
       userId: user?.id ?? null,
       totals,
       paymentMethod: dbPaymentMethod,
+      transactionId: trxId,
       isPaid,
       paymentIntentId: paymentIntentId ?? null,
     });
 
     if (result.email && result.created) {
-      sendOrderInvoiceEmail({
-        toEmail: result.email,
-        customerName: result.name,
-        orderNumber: result.orderNumber,
-        totalAmount: result.totalAmount,
-        paymentMethod: dbPaymentMethod,
-        // Built from DB-backed line items, never from the client's cart payload.
-        items: totals.lineItems.map((line) => ({
-          name: line.name,
-          quantity: line.quantity,
-          price: line.unitPriceCents / 100,
-        })),
-      }).catch((err) => logger.error("Async invoice email failed", err));
+      prisma.order
+        .findUnique({ where: { orderNumber: result.orderNumber }, include: { items: true } })
+        .then((o) =>
+          o?.email
+            ? sendOrderInvoiceEmail(o.email, {
+                ...o,
+                date: o.createdAt,
+                discount: o.discountAmount,
+                shipping: o.shippingAmount,
+                tax: o.taxAmount,
+                total: o.totalAmount,
+              })
+            : false,
+        )
+        .catch((err) => logger.error("Async invoice email failed", err));
     }
 
     return { success: true, orderId: result.orderNumber };

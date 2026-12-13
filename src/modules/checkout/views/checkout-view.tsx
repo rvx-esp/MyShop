@@ -73,6 +73,11 @@ interface Quote {
 
 const money = (cents: number) => formatPrice(cents / 100);
 
+const MANUAL_WALLETS = [
+  { id: "bkash", label: "bKash", number: process.env.NEXT_PUBLIC_BKASH_NUMBER },
+  { id: "nagad", label: "Nagad", number: process.env.NEXT_PUBLIC_NAGAD_NUMBER },
+] as const;
+
 export default function CheckoutForm() {
   const cart = useCart();
   const { isPending: sessionPending } = useSession();
@@ -81,7 +86,7 @@ export default function CheckoutForm() {
   const [intentError, setIntentError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<"cod" | "stripe">("cod");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "stripe" | "bkash" | "nagad">("cod");
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
   const [selectedZoneId, setSelectedZoneId] = useState<string>("");
   const [zones, setZones] = useState<ShippingZone[]>([]);
@@ -256,8 +261,8 @@ export default function CheckoutForm() {
 
 interface CheckoutContentProps {
   onPaymentSuccess: () => void;
-  paymentMethod: "cod" | "stripe";
-  setPaymentMethod: (method: "cod" | "stripe") => void;
+  paymentMethod: "cod" | "stripe" | "bkash" | "nagad";
+  setPaymentMethod: (method: "cod" | "stripe" | "bkash" | "nagad") => void;
   appliedCoupon: AppliedCoupon | null;
   setAppliedCoupon: (coupon: AppliedCoupon | null) => void;
   zones: ShippingZone[];
@@ -395,14 +400,22 @@ function CheckoutContent({
         }).catch(() => {});
       }
 
-      if (paymentMethod === "cod") {
+      if (paymentMethod !== "stripe") {
+        const trxId =
+          (document.getElementById("trx-id") as HTMLInputElement | null)?.value.trim() ?? "";
+        if (paymentMethod !== "cod" && !/^[A-Za-z0-9]{8,12}$/.test(trxId)) {
+          toast.error("Enter the Transaction ID from your payment message.");
+          setIsProcessing(false);
+          return;
+        }
         const result = await placeOrder(
           data,
           cart.items,
-          "cod",
+          paymentMethod,
           undefined,
           appliedCoupon?.code,
-          selectedZoneId
+          selectedZoneId,
+          trxId
         );
 
         if (result.success) {
@@ -750,7 +763,46 @@ function CheckoutContent({
                     <p className="text-sm text-gray-500">Cards / Stripe</p>
                   </div>
                 </label>
+
+                {MANUAL_WALLETS.filter((w) => w.number).map((w) => (
+                  <label
+                    key={w.id}
+                    className={cn(
+                      "p-5 border-2 rounded-2xl cursor-pointer flex items-start gap-4 has-focus-visible:ring-2 has-focus-visible:ring-indigo-500",
+                      paymentMethod === w.id ? "border-gray-900 bg-gray-50/50" : "border-gray-100 bg-white"
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={w.id}
+                      checked={paymentMethod === w.id}
+                      onChange={() => setPaymentMethod(w.id)}
+                      className="mt-1.5 accent-gray-900"
+                    />
+                    <div>
+                      <h3 className="font-bold text-gray-900">{w.label}</h3>
+                      <p className="text-sm text-gray-500">Send Money, then enter TrxID</p>
+                    </div>
+                  </label>
+                ))}
               </fieldset>
+
+              {MANUAL_WALLETS.filter((w) => w.id === paymentMethod).map((w) => (
+                <div key={w.id} className="mt-4 rounded-2xl border border-gray-200 p-5 space-y-3">
+                  <p className="text-sm text-gray-700">
+                    Send <strong>{money(quote?.totalCents ?? 0)}</strong> to {w.label} personal number{" "}
+                    <strong>{w.number}</strong> using Send Money, then enter the Transaction ID below.
+                  </p>
+                  <label htmlFor="trx-id" className="block text-sm font-bold">Transaction ID</label>
+                  <input
+                    id="trx-id"
+                    maxLength={12}
+                    autoComplete="off"
+                    className="w-full h-11 rounded-xl border border-gray-200 px-4 uppercase outline-none focus:border-indigo-500"
+                  />
+                </div>
+              ))}
             </div>
           </form>
         </div>
@@ -962,7 +1014,7 @@ function CheckoutContent({
                   <>
                     <Loader2 className="animate-spin mr-2" /> Processing...
                   </>
-                ) : paymentMethod === "cod" ? (
+                ) : paymentMethod !== "stripe" ? (
                   "Confirm Order"
                 ) : (
                   `Pay ${money(quote.totalCents)}`

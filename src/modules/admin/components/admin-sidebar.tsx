@@ -20,6 +20,7 @@ import {
   Mail,
   Star,
   MessageSquare,
+  RotateCcw,
   X,
   ClipboardList,
   Image as ImageIcon,
@@ -113,6 +114,12 @@ const sidebarGroups: {
         title: "Coupons",
         icon: Ticket,
         href: "/admin/coupons",
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Returns",
+        href: "/admin/returns",
+        icon: RotateCcw,
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {

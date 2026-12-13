@@ -7,6 +7,7 @@ import MobileFilters from "../components/mobile-filters";
 import { SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 interface ProductViewProps {
   filters?: {
@@ -16,6 +17,7 @@ interface ProductViewProps {
     minPrice?: string;
     maxPrice?: string;
     sort?: string;
+    page?: string;
   };
   showFilters?: boolean;
 }
@@ -25,6 +27,10 @@ export default async function ProductView({
   showFilters = true,
 }: ProductViewProps) {
   const { q, category, brand, minPrice, maxPrice, sort } = filters;
+
+  const PAGE_SIZE = 24;
+  const page = Math.min(Math.max(Number(filters.page) || 1, 1), 1000);
+  const skip = (page - 1) * PAGE_SIZE;
 
   // Fetch unique categories and brands for filters
   const [categories, uniqueBrands] = await Promise.all([
@@ -108,7 +114,7 @@ export default async function ProductView({
         ${minPrice ? Prisma.sql`AND p.price >= ${parseFloat(minPrice)}` : Prisma.empty}
         ${maxPrice ? Prisma.sql`AND p.price <= ${parseFloat(maxPrice)}` : Prisma.empty}
         ORDER BY similarity(p.name, ${q}) DESC
-        LIMIT 40 -- TODO: cursor pagination for scale (e.g. keyset pagination with similarity/id cursor)
+        LIMIT ${PAGE_SIZE + 1} OFFSET ${skip}
       `);
       
       type RawProductResult = Product & { categoryId?: string; categoryName?: string };
@@ -126,8 +132,8 @@ export default async function ProductView({
         include: {
           category: true,
         },
-        // TODO: cursor pagination for scale (e.g. cursor: { id: cursorId }, skip: 1)
-        take: 40,
+        skip,
+        take: PAGE_SIZE + 1,
       })) as unknown as Product[];
     }
   } else {
@@ -137,10 +143,19 @@ export default async function ProductView({
       include: {
         category: true,
       },
-      // TODO: cursor pagination for scale (e.g. cursor: { id: cursorId }, skip: 1)
-      take: 40,
+      skip,
+      take: PAGE_SIZE + 1,
     })) as unknown as Product[];
   }
+
+  // One extra row is fetched to know whether there is a next page.
+  const hasNext = products.length > PAGE_SIZE;
+  products = products.slice(0, PAGE_SIZE);
+  const pageHref = (n: number) =>
+    `?${new URLSearchParams({ ...Object.fromEntries(Object.entries(filters).filter(([, v]) => typeof v === "string" && v)), page: String(n) } as Record<string, string>)}`;
+
+  // A filter change can leave the URL on a page that no longer exists.
+  if (page > 1 && products.length === 0) redirect(pageHref(1));
 
   // Attach approved review stats & handle rating sort
   const productIds = products.map((p) => p.id);
@@ -218,7 +233,14 @@ export default async function ProductView({
               </div>
             ) : (
               <ProductCatalog products={products} showFilters={showFilters} />
-            )}
+              )}
+              {(page > 1 || hasNext) && (
+                <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-4 text-sm font-semibold">
+                  {page > 1 && <Link className="rounded-lg border px-4 py-2" href={pageHref(page - 1)}>Previous</Link>}
+                  <span>Page {page}</span>
+                  {hasNext && <Link className="rounded-lg border px-4 py-2" href={pageHref(page + 1)}>Next</Link>}
+                </nav>
+              )}
           </main>
         </div>
       </div>

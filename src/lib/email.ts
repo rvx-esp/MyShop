@@ -1,5 +1,7 @@
-import { formatPrice } from "@/lib/utils";
 import { logger } from "./logger";
+import { unsubscribeToken } from "@/modules/newsletter/token";
+import { invoiceHtml, type InvoiceData } from "./invoice";
+import { escapeHtml } from "./validation";
 import { otpEmailHtml } from "./otp-email";
 import { EMAIL_ASSETS } from "./email-assets";
 
@@ -7,9 +9,6 @@ const FROM = {
   orders: () => process.env.EMAIL_FROM_ORDERS || "GamzKit <orders@gamzkit.com>",
   support: () => process.env.EMAIL_FROM_SUPPORT || "GamzKit <support@gamzkit.com>",
 };
-
-const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 async function deliver(mail: {
   from: string; to: string; subject: string; html: string;
@@ -68,82 +67,39 @@ export async function sendContactEmail(m: { name: string; email: string; subject
   });
 }
 
-export interface InvoiceEmailOptions {
-  toEmail: string;
-  customerName: string;
-  orderNumber: string;
-  totalAmount: number;
-  paymentMethod: string;
-  items: { name: string; quantity: number; price: number }[];
+export function sendOrderInvoiceEmail(toEmail: string, order: InvoiceData) {
+  if (!toEmail) return Promise.resolve(false);
+  return deliver({
+    from: FROM.orders(),
+    to: toEmail,
+    subject: `Your GAMZKIT invoice #${order.orderNumber}`,
+    html: invoiceHtml(order, "cid:footlogo"),
+    attachments: [{ filename: "logo.png", content: EMAIL_ASSETS.footlogo, content_id: "footlogo" }],
+  });
 }
 
-/**
- * Sends order invoice email to customer upon successful order placement.
- * Uses environment SMTP configuration if available, otherwise logs invoice summary.
- */
-export async function sendOrderInvoiceEmail(options: InvoiceEmailOptions): Promise<boolean> {
-  const { toEmail, customerName, orderNumber, totalAmount, paymentMethod, items } = options;
-
-  if (!toEmail) return false;
-
-  const itemsHtml = items
-    .map(
-      (item) => `
-    <tr>
-      <td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(item.name)}</td>
-      <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: center;">${item.quantity}</td>
-      <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;">${formatPrice((item.price * item.quantity))}</td>
-    </tr>`
-    )
-    .join("");
-
-  const emailHtml = `
-  <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; rounded: 12px;">
-    <h2 style="color: #4f46e5; margin-bottom: 4px;">GamzKit - Order Confirmation</h2>
-    <p style="color: #666; font-size: 14px; margin-top: 0;">Order #${orderNumber}</p>
-    
-    <p>Hi <strong>${escapeHtml(customerName)}</strong>,</p>
-    <p>Thank you for your order at GamzKit! We have received your order and are processing it.</p>
-    
-    <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
-      <thead>
-        <tr style="background-color: #f8fafc; text-align: left;">
-          <th style="padding: 8px; border-bottom: 2px solid #e2e8f0;">Item</th>
-          <th style="padding: 8px; border-bottom: 2px solid #e2e8f0; text-align: center;">Qty</th>
-          <th style="padding: 8px; border-bottom: 2px solid #e2e8f0; text-align: right;">Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${itemsHtml}
-      </tbody>
-    </table>
-    
-    <div style="margin-top: 20px; text-align: right;">
-      <p style="font-size: 16px; font-weight: bold; color: #1e293b;">
-        Total Amount: <span style="color: #4f46e5;">${formatPrice(totalAmount)}</span>
-      </p>
-      <p style="font-size: 12px; color: #64748b;">Payment Method: ${paymentMethod}</p>
-    </div>
-    
-    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-    
-    <p style="font-size: 12px; color: #94a3b8; text-align: center;">
-      If you have any questions, track your order on our site or reply to support@gamzkit.com.
-    </p>
-  </div>
-  `;
-
-  try {
-    logger.info(`[Email Service] Prepared Invoice Email for ${toEmail} (Order #${orderNumber})`);
-    
-    return await deliver({
-      from: FROM.orders(),
-      to: toEmail,
-      subject: `Your GamzKit Invoice #${orderNumber}`,
-      html: emailHtml,
+export async function sendNewsletter(subscribers: string[], subject: string, message: string) {
+  const site = process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3000";
+  const from = process.env.EMAIL_FROM_NEWS || "GamzKit <news@gamzkit.com>";
+  let sent = 0;
+  // Resend's batch endpoint accepts up to 100 messages per call.
+  for (let i = 0; i < subscribers.length; i += 100) {
+    const batch = subscribers.slice(i, i + 100).map((to) => {
+      const link = `${site}/api/unsubscribe?email=${encodeURIComponent(to)}&token=${unsubscribeToken(to)}`;
+      return {
+        from,
+        to: [to],
+        subject,
+        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;"><h2>GAMZKIT</h2><p style="white-space:pre-wrap;">${escapeHtml(message)}</p><p><a href="${site}/products">Shop now</a></p><hr><p style="font-size:12px;color:#777;"><a href="${escapeHtml(link)}">Unsubscribe</a></p></div>`,
+      };
     });
-  } catch (error) {
-    logger.error("Failed to send order invoice email:", error);
-    return false;
+    const res = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+      body: JSON.stringify(batch),
+    }).catch(() => null);
+    if (res?.ok) sent += batch.length;
+    else logger.error(`[Newsletter] batch failed: ${res?.status}`);
   }
+  return sent;
 }

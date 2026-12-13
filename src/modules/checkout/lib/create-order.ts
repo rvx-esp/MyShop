@@ -12,7 +12,8 @@ interface CreateOrderInput {
   };
   userId: string | null;
   totals: OrderTotals;
-  paymentMethod: "COD" | "STRIPE";
+  paymentMethod: "COD" | "STRIPE" | "BKASH" | "NAGAD";
+  transactionId?: string | null;
   isPaid: boolean;
   paymentIntentId: string | null;
 }
@@ -76,6 +77,7 @@ export async function createPaidOrRequestedOrder(
           status: isPaid ? "PROCESSING" : "PENDING",
           paymentStatus: isPaid ? "PAID" : "PENDING",
           paymentMethod,
+          transactionId: input.transactionId ?? null,
           stripePaymentIntentId: paymentIntentId,
           couponId: totals.couponId,
           items: {

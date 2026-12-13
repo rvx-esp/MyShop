@@ -1,3 +1,4 @@
+import { verifyManualPayment } from "@/modules/admin/actions";
 import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
@@ -335,6 +336,23 @@ export default async function OrderDetailsPage({
                   {order.paymentMethod}
                 </span>
               </div>
+
+              {order.transactionId && (
+                <div className="mt-3 rounded-2xl border p-4 text-sm space-y-3">
+                  <p>TrxID: <strong>{order.transactionId}</strong> ({order.paymentStatus})</p>
+                  {order.paymentStatus === "PENDING" && (
+                    <div className="flex gap-2">
+                      <form action={verifyManualPayment.bind(null, order.id, true)}>
+                        <button className="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white">Payment received</button>
+                      </form>
+                      <form action={verifyManualPayment.bind(null, order.id, false)}>
+                        <button className="rounded-lg bg-red-600 px-3 py-1.5 font-semibold text-white">Reject</button>
+                      </form>
+                    </div>
+                  )}
+                </div>
+              )}
+              <a href={`/invoice/${order.orderNumber}`} target="_blank" className="mt-3 block text-sm font-semibold text-indigo-600 underline">View invoice</a>
             </div>
           </div>
         </div>

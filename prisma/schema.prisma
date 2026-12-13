@@ -196,6 +196,8 @@ enum PaymentStatus {
 enum PaymentMethod {
   COD
   STRIPE
+  BKASH
+  NAGAD
 }
 
 enum CouponType {
@@ -226,6 +228,10 @@ model Order {
   taxAmount      Float @default(0)
 
   stripePaymentIntentId String? @unique
+  transactionId         String? @unique
+  deliveredAt           DateTime?
+
+  returnRequest ReturnRequest?
 
   coupon   Coupon? @relation(fields: [couponId], references: [id])
   couponId String?
@@ -457,4 +463,17 @@ model ContactMessage {
   createdAt DateTime @default(now())
 
   @@map("contact_messages")
+}
+
+model ReturnRequest {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reason    String
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED, COMPLETED
+  adminNote String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("return_requests")
 }

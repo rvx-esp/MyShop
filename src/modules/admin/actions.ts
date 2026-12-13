@@ -383,7 +383,7 @@ export async function updateOrderStatus(orderId: string, newStatus: string) {
 
     await prisma.order.update({
       where: { id: orderId },
-      data: { status: status },
+      data: { status, ...(status === "DELIVERED" ? { deliveredAt: new Date() } : {}) },
     });
 
     revalidatePath("/admin/orders");
@@ -1451,3 +1451,21 @@ export async function bulkUpdateSale(
   }
 }
 
+
+export async function verifyManualPayment(orderId: string, approved: boolean) {
+  const session = await requireRole(["SUPER_ADMIN", "MANAGER"]);
+  const { count } = await prisma.order.updateMany({
+    where: { id: orderId, paymentMethod: { in: ["BKASH", "NAGAD"] }, paymentStatus: "PENDING" },
+    data: approved ? { paymentStatus: "PAID", status: "PROCESSING" } : { paymentStatus: "FAILED" },
+  });
+  if (count) {
+    await createAuditLog({
+      adminId: session.user.id,
+      action: "PAYMENT_VERIFY",
+      entityType: "ORDER",
+      entityId: orderId,
+      details: approved ? "Manual payment approved" : "Manual payment rejected",
+    });
+  }
+  revalidatePath(`/admin/orders/${orderId}`);
+}
