@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send, MessageSquare, Clock, CheckCircle } from "lucide-react";
+import { Mail, Send, MessageSquare, Clock, CheckCircle, MessageCircle, Facebook } from "lucide-react";
 import { toast } from "sonner";
 import { sendContactMessage } from "@/modules/contact/actions";
 
@@ -69,6 +69,27 @@ export default function ContactPage() {
                     <h3 className="font-bold text-gray-900">Email Us</h3>
                     <p className="text-gray-500">support@gamzkit.com</p>
                     <p className="text-gray-500">sales@gamzkit.com</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
+                    <MessageCircle size={20} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900">WhatsApp</h3>
+                    <a href="https://wa.me/8801581909709" target="_blank" rel="noopener noreferrer" className="block text-gray-500 hover:text-indigo-600">+8801581909709</a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl shrink-0">
+                    <Facebook size={20} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900">Facebook / Messenger</h3>
+                    <a href="https://www.facebook.com/gamzkit" target="_blank" rel="noopener noreferrer" className="block text-gray-500 hover:text-indigo-600">facebook.com/gamzkit</a>
+                    <a href="https://m.me/gamzkit" target="_blank" rel="noopener noreferrer" className="block text-gray-500 hover:text-indigo-600">Message us on Messenger</a>
                   </div>
                 </div>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Facebook, MessageCircle } from "lucide-react";
 import { NewsletterForm } from "@/modules/newsletter/newsletter-form";
 
 // --- Type Definitions (Strict Type Safety) ---
@@ -54,8 +55,10 @@ const FOOTER_LINKS: FooterColumn[] = [
   },
 ];
 
-// Add your own store social links here (Facebook, Instagram, YouTube, ...).
-const SOCIAL_LINKS: SocialLink[] = [];
+const SOCIAL_LINKS: SocialLink[] = [
+  { platform: "Facebook", icon: Facebook, href: "https://www.facebook.com/gamzkit" },
+  { platform: "WhatsApp", icon: MessageCircle, href: "https://wa.me/8801581909709" },
+];
 
 // --- Components ---
 
