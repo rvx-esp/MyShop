@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       "Premium selection of mechanical keyboards and high-performance gear for enthusiasts.",
     images: [
       {
-        url: "/input-gears.webp",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "GamzKit Branding",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "GamzKit | Premium Gear for Productivity",
     description:
       "Premium selection of mechanical keyboards and high-performance gear.",
-    images: ["/input-gears.webp"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,

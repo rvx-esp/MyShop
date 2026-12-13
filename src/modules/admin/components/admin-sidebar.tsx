@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { authClient } from "@/lib/auth-client";
@@ -16,7 +17,7 @@ import {
   List,
   Layers,
   Paintbrush,
-  Zap,
+  Mail,
   Star,
   RotateCcw,
   X,
@@ -121,6 +122,12 @@ const sidebarGroups: {
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {
+        title: "Newsletter",
+        icon: Mail,
+        href: "/admin/newsletter",
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
         title: "Store Appearance",
         icon: Paintbrush,
         href: "/admin/appearance",
@@ -193,23 +200,10 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
       {/* 1. Logo Area */}
       <div className="h-16 flex items-center justify-center border-b border-white/10 relative shrink-0">
         {isCollapsed ? (
-          <div 
-            style={{ backgroundColor: currentAccentColor }}
-            className="text-white p-1.5 rounded-lg shadow-lg dark:shadow-none"
-          >
-            <Zap size={20} fill="currentColor" />
-          </div>
+          <Image src="/logo-mark.svg" alt="GamzKit logo" width={1233} height={575} unoptimized className="w-10 h-auto invert" />
         ) : (
           <Link href="/" className="flex items-center gap-2 group">
-            <div 
-              style={{ backgroundColor: currentAccentColor }}
-              className="text-white p-1.5 rounded-lg transform group-hover:rotate-10 transition-all duration-300"
-            >
-              <Zap size={18} fill="currentColor" />
-            </div>
-            <span className="font-bold text-lg tracking-tight">
-              INPUT<span style={{ color: currentAccentColor }} className="font-black">GEARS</span>
-            </span>
+            <Image src="/logo-full-white.png" alt="GamzKit logo" width={1656} height={215} className="h-5 w-auto" />
           </Link>
         )}
 

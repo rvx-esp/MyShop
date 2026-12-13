@@ -29,15 +29,14 @@ export default function PromoBanner() {
             </Link>
           </div>
 
-          <div className="hidden md:flex shrink-0 w-56 h-40 bg-indigo-600 rounded-3xl items-center justify-center">
-            <Image
-              src="/logo.png"
-              alt="GamzKit logo"
-              width={1235}
-              height={491}
-              className="w-3/5 h-auto"
-            />
-          </div>
+          <Image
+            src="/logo-mark.svg"
+            alt="GamzKit logo"
+            width={1233}
+            height={575}
+            unoptimized
+            className="hidden md:block shrink-0 w-48 h-auto invert"
+          />
         </div>
       </div>
     </section>

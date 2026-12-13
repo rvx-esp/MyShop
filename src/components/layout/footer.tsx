@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { NewsletterForm } from "@/modules/newsletter/newsletter-form";
 
 // --- Type Definitions (Strict Type Safety) ---
 
@@ -64,6 +65,8 @@ export function Footer() {
   return (
     <footer className="w-full bg-zinc-950 border-t border-zinc-800 text-zinc-400 font-sans">
       <div className="max-w-[1440px] mx-auto px-6 pt-16 pb-8">
+        <NewsletterForm />
+
         {/* Top Section: Brand & Links */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
           {/* Brand Column */}
@@ -72,12 +75,7 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 text-white group w-fit"
             >
-              <div className="px-2.5 py-2.5 bg-indigo-600/20 rounded-lg border border-indigo-500/30 group-hover:border-indigo-400 transition-colors shadow-xs shadow-indigo-500/20">
-                <Image src="/logo.png" alt="GamzKit logo" width={1235} height={491} className="h-4 w-auto" />
-              </div>
-              <span className="text-xl font-bold tracking-tight">
-                GamzKit
-              </span>
+              <Image src="/logo-full-white.png" alt="GamzKit logo" width={1656} height={215} className="h-6 w-auto" />
             </Link>
             <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
               Building the next generation of mechanical intelligence tools.

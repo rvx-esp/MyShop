@@ -1097,9 +1097,7 @@ interface AppearanceFormProps {
 
                 {/* Navbar Mockup */}
                 <div className="border-b border-gray-100 dark:border-gray-800 py-4 px-6 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-900 backdrop-blur-md z-50">
-                  <span className="font-bold text-xl tracking-tighter">
-                    INPUT<span className="text-indigo-600">GEARS</span>
-                  </span>
+                  <img src="/logo-full.png" alt="GamzKit logo" width={1656} height={215} className="h-4 w-auto dark:invert" />
                   <div className="hidden lg:flex gap-6 text-xs font-bold uppercase tracking-widest text-gray-400">
                     <span className="text-gray-900 dark:text-white">Home</span>
                     <span>Shop</span>

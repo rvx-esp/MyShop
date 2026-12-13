@@ -263,12 +263,7 @@ export default function Navbar({ initialCategories = [] }: { initialCategories?:
                   href="/"
                   className="flex items-center gap-2 group relative"
                 >
-                  <div className="bg-indigo-600 px-2.5 py-2.5 rounded-xl transform group-hover:scale-110 transition-all duration-500 shadow-lg shadow-indigo-200">
-                    <NextImage src="/logo.png" alt="GamzKit logo" width={1235} height={491} priority className="h-4 w-auto" />
-                  </div>
-                  <span className="text-xl sm:text-2xl font-black tracking-tight font-sans text-gray-900">
-                    Input<span className="text-indigo-600">Gears</span>
-                  </span>
+                  <NextImage src="/logo-full.png" alt="GamzKit logo" width={1656} height={215} priority className="h-5 sm:h-6 w-auto" />
                 </Link>
               </div>
             </div>
@@ -589,12 +584,7 @@ export default function Navbar({ initialCategories = [] }: { initialCategories?:
                     className="flex items-center gap-2 group"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <div className="bg-indigo-600 px-2.5 py-2.5 rounded-xl shadow-lg shadow-indigo-100">
-                      <NextImage src="/logo.png" alt="GamzKit logo" width={1235} height={491} className="h-3.5 w-auto" />
-                    </div>
-                    <span className="text-xl font-black tracking-tight text-gray-900">
-                      Input<span className="text-indigo-600">Gears</span>
-                    </span>
+                    <NextImage src="/logo-full.png" alt="GamzKit logo" width={1656} height={215} className="h-5 w-auto" />
                   </Link>
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}

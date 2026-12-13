@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { prisma } from "@/lib/prisma";
 
 export const runtime = 'nodejs';
@@ -17,6 +19,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const resolvedParams = await params;
   const { slug } = resolvedParams;
   
+  const logo = `data:image/png;base64,${await readFile(join(process.cwd(), 'public/logo-full.png'), 'base64')}`;
+
   const product = await prisma.product.findFirst({
     where: { slug, isActive: true },
     select: {
@@ -137,22 +141,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             alignItems: 'center',
           }}
         >
-          <div style={{ 
-            background: '#4f46e5', 
-            width: '36px', 
-            height: '36px', 
-            borderRadius: '10px', 
-            marginRight: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'white',
-            fontWeight: 'bold',
-            fontSize: '18px'
-          }}>IG</div>
-          <div style={{ fontSize: '28px', fontWeight: '900', color: '#111827', letterSpacing: '-1px' }}>
-            Input<span style={{ color: '#4f46e5' }}>Gears</span>
-          </div>
+          <img src={logo} width={220} height={29} alt="GamzKit" />
         </div>
       </div>
     ),

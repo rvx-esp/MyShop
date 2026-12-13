@@ -16,7 +16,7 @@ Production-grade tech-gadget store: server-priced checkout, atomic inventory res
 ## 📸 Preview
 
 <div align="center">
-  <img src="public/input-gears.webp" alt="GamzKit Homepage" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="public/og.png" alt="GamzKit Homepage" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
 </div>
 
 ---
