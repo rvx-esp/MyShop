@@ -1,3 +1,6 @@
+import { VariantPicker } from "@/modules/products/components/variant-picker";
+import { RecentlyViewed } from "@/modules/products/components/recently-viewed";
+import { getEffectivePriceCents } from "@/modules/checkout/lib/totals";
 import { prisma } from "@/lib/prisma";
 import { Product } from "@/modules/products/types";
 import ProductDetailsView from "@/modules/products/views/product-details-view";
@@ -163,11 +166,22 @@ export default async function ProductDetailsPage(props: PageProps) {
   }));
 
   return (
+    <>
     <ProductDetailsView
       product={transformedProduct}
       relatedProducts={transformedRelatedProducts}
       averageRating={averageRating}
       totalReviews={totalReviews}
     />
+      <VariantPicker productId={productFromDb.id} group={productFromDb.variantGroup} />
+      <RecentlyViewed
+        current={{
+          slug: productFromDb.slug,
+          name: productFromDb.name,
+          image: productFromDb.image,
+          price: getEffectivePriceCents(productFromDb, now) / 100,
+        }}
+      />
+    </>
   );
 }

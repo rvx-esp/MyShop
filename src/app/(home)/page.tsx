@@ -1,3 +1,4 @@
+import { RecentlyViewed } from "@/modules/products/components/recently-viewed";
 import { getStoreAppearance } from "@/modules/admin/actions";
 import HeroSection from "@/modules/home/components/hero";
 import BrandTicker from "@/modules/home/components/brand-ticker";
@@ -30,6 +31,7 @@ export default async function Home() {
         bgVariant="white"
       />
       <StoreHighlights />
+      <RecentlyViewed />
     </>
   );
 }

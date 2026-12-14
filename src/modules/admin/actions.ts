@@ -1,5 +1,6 @@
 "use server";
 
+import { cancelOrder } from "@/modules/orders/cancel";
 import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
@@ -381,10 +382,18 @@ export async function updateOrderStatus(orderId: string, newStatus: string) {
     const session = await requireRole(["SUPER_ADMIN", "MANAGER"]);
     const status = z.nativeEnum(OrderStatus).parse(newStatus);
 
-    await prisma.order.update({
-      where: { id: orderId },
-      data: { status, ...(status === "DELIVERED" ? { deliveredAt: new Date() } : {}) },
-    });
+    if (status === "CANCELLED") {
+      if (!(await cancelOrder(orderId, ["PENDING", "PROCESSING", "SHIPPED"], "Cancelled by admin"))) {
+        return { success: false, message: "This order cannot be cancelled." };
+      }
+    } else {
+      // A cancelled order's stock is already back on the shelf, so it cannot be reopened.
+      const { count } = await prisma.order.updateMany({
+        where: { id: orderId, status: { not: "CANCELLED" } },
+        data: { status, ...(status === "DELIVERED" ? { deliveredAt: new Date() } : {}) },
+      });
+      if (!count) return { success: false, message: "Cancelled orders cannot be reopened." };
+    }
 
     revalidatePath("/admin/orders");
 
@@ -1455,10 +1464,12 @@ export async function bulkUpdateSale(
 export async function verifyManualPayment(orderId: string, approved: boolean) {
   const session = await requireRole(["SUPER_ADMIN", "MANAGER"]);
   const { count } = await prisma.order.updateMany({
-    where: { id: orderId, paymentMethod: { in: ["BKASH", "NAGAD"] }, paymentStatus: "PENDING" },
+    where: { id: orderId, paymentMethod: { in: ["BKASH", "NAGAD"] }, paymentStatus: "PENDING", status: { not: "CANCELLED" } },
     data: approved ? { paymentStatus: "PAID", status: "PROCESSING" } : { paymentStatus: "FAILED" },
   });
   if (count) {
+    // A rejected payment releases the stock the order was holding.
+    if (!approved) await cancelOrder(orderId, ["PENDING", "PROCESSING"], "Payment rejected");
     await createAuditLog({
       adminId: session.user.id,
       action: "PAYMENT_VERIFY",

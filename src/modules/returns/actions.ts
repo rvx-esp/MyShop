@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { openRefund } from "@/modules/orders/cancel";
 import { canReturn } from "./policy";
 
 export async function requestReturn(orderId: string, formData: FormData) {
@@ -27,12 +28,16 @@ export async function updateReturn(id: string, formData: FormData) {
   const role = (session?.user as { role?: string })?.role ?? "";
   if (!["SUPER_ADMIN", "MANAGER"].includes(role)) throw new Error("Unauthorized");
 
-  await prisma.returnRequest.update({
+  const updated = await prisma.returnRequest.update({
     where: { id },
     data: {
       status: z.enum(["PENDING", "APPROVED", "REJECTED", "COMPLETED"]).parse(formData.get("status")),
       adminNote: z.string().max(500).parse(formData.get("note") ?? ""),
     },
   });
+  // A completed return puts money owed on the refunds list.
+  if (updated.status === "COMPLETED") {
+    await prisma.$transaction((tx) => openRefund(tx, updated.orderId, "Product returned"));
+  }
   revalidatePath("/admin/returns");
 }

@@ -1078,6 +1078,8 @@ export default function ProductEditForm({
                       slug: watchedValues.slug || "slug",
                       colors: watchedValues.colors || [],
                       switchType: watchedValues.switchType || null,
+                      variantGroup: null,
+                      variantLabel: null,
                       isActive: watchedValues.isActive ?? true,
                       scheduledAt: watchedValues.scheduledAt ? new Date(watchedValues.scheduledAt) : null,
                       specs: (watchedValues.specs || {}) as Record<string, string | number | boolean | null>,

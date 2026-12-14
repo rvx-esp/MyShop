@@ -124,6 +124,10 @@ model Product {
 
   specs Json? @default("{}")
 
+  // Variants: products sharing a group are shown as options of each other.
+  variantGroup String?
+  variantLabel String?
+
   reservations StockReservation[]
   reviews      Review[]
   stockLogs    StockLog[]
@@ -232,6 +236,7 @@ model Order {
   deliveredAt           DateTime?
 
   returnRequest ReturnRequest?
+  refund        Refund?
 
   coupon   Coupon? @relation(fields: [couponId], references: [id])
   couponId String?
@@ -476,4 +481,18 @@ model ReturnRequest {
   updatedAt DateTime @updatedAt
 
   @@map("return_requests")
+}
+
+model Refund {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount    Float
+  status    String   @default("PENDING") // PENDING, COMPLETED, REJECTED
+  reference String?
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("refunds")
 }

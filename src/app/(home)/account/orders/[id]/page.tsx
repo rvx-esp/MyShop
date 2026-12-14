@@ -1,3 +1,4 @@
+import { cancelMyOrder } from "@/modules/orders/actions";
 import { requestReturn } from "@/modules/returns/actions";
 import { canReturn } from "@/modules/returns/policy";
 import { auth } from "@/lib/auth";
@@ -44,6 +45,15 @@ export default async function OrderDetailsPage({
         <a href={`/invoice/${order.orderNumber}`} target="_blank" className="font-semibold text-indigo-600 underline">
           Download invoice
         </a>
+        {(order.status === "PENDING" || order.status === "PROCESSING") && (
+          <details className="rounded-xl border p-4">
+            <summary className="cursor-pointer font-semibold text-red-600">Cancel this order</summary>
+            <form action={cancelMyOrder.bind(null, order.id)} className="mt-3 space-y-2 text-sm">
+              <p>This cannot be undone. Any payment will be queued for refund.</p>
+              <button className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white">Confirm cancel</button>
+            </form>
+          </details>
+        )}
         {returnRequest ? (
           <p className="rounded-xl border p-4 text-sm">
             Return request: <strong>{returnRequest.status}</strong>

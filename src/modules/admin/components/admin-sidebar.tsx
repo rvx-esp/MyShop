@@ -20,6 +20,7 @@ import {
   Mail,
   Star,
   MessageSquare,
+  Banknote,
   RotateCcw,
   X,
   ClipboardList,
@@ -120,6 +121,18 @@ const sidebarGroups: {
         title: "Returns",
         href: "/admin/returns",
         icon: RotateCcw,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Refunds",
+        href: "/admin/refunds",
+        icon: Banknote,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Variants",
+        href: "/admin/variants",
+        icon: Layers,
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {
