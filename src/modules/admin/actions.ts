@@ -1,5 +1,7 @@
 "use server";
 
+import { notifyBackInStock } from "@/modules/alerts/notify";
+
 import { cancelOrder } from "@/modules/orders/cancel";
 import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
@@ -210,6 +212,7 @@ export async function updateProduct(id: string, data: ProductFormValues) {
     revalidatePath("/admin/products");
     revalidatePath(`/admin/products/${id}`);
     revalidatePath(`/products/${updatedProduct.slug}`);
+    void notifyBackInStock();
     revalidatePath("/");
 
     if (oldProduct) {
@@ -1193,6 +1196,7 @@ export async function updateStockBulk(
 
     revalidatePath("/admin/products");
     revalidatePath("/admin"); // Dashboard low stock alerts
+    void notifyBackInStock();
 
     return { success: true, message: `Successfully updated ${updates.length} products.` };
   } catch (error) {

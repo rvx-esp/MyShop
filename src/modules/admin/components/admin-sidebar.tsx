@@ -20,6 +20,8 @@ import {
   Mail,
   Star,
   MessageSquare,
+  HelpCircle,
+  Gift,
   AlertTriangle,
   TrendingUp,
   Receipt,
@@ -167,6 +169,18 @@ const sidebarGroups: {
         title: "Stock Alerts",
         href: "/admin/low-stock",
         icon: AlertTriangle,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Bundles",
+        href: "/admin/bundles",
+        icon: Gift,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Q&A / Alerts",
+        href: "/admin/questions",
+        icon: HelpCircle,
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {

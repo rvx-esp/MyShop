@@ -14,6 +14,9 @@ export default async function page({
     maxPrice?: string;
     sort?: string;
     page?: string;
+    stock?: string;
+    sale?: string;
+    rating?: string;
   }>;
 }) {
   const params = await searchParams;

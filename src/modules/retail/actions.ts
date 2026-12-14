@@ -1,5 +1,7 @@
 "use server";
 
+import { notifyBackInStock } from "@/modules/alerts/notify";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -66,6 +68,7 @@ export async function addPurchase(formData: FormData) {
     }
   });
   revalidatePath("/admin/purchases");
+  await notifyBackInStock();
   redirect("/admin/purchases");
 }
 

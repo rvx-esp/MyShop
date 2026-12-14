@@ -109,3 +109,13 @@ export async function sendStaffEmail(subject: string, text: string) {
   if (!to) return false;
   return deliver({ from: FROM.support(), to, subject, html: `<p style="white-space:pre-wrap">${escapeHtml(text)}</p>` });
 }
+
+export function sendBackInStockEmail(to: string, product: { name: string; slug: string }) {
+  const site = process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3000";
+  return deliver({
+    from: FROM.orders(),
+    to,
+    subject: `Back in stock: ${product.name}`,
+    html: `<p><strong>${escapeHtml(product.name)}</strong> is available again.</p><p><a href="${site}/products/${encodeURIComponent(product.slug)}">Buy now</a></p><p style="font-size:12px;color:#777">You asked us for this one-time alert.</p>`,
+  });
+}

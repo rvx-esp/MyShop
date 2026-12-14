@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredReservations } from "@/lib/reservations";
+import { bundleDiscountCents } from "@/modules/bundles/calc";
 import type { Prisma } from "@prisma/client";
 
 export const FREE_SHIPPING_THRESHOLD_CENTS = 100_000;
@@ -182,6 +183,12 @@ export async function computeOrderTotals(
       discountCents = Math.min(Math.max(0, raw), subtotalCents);
     }
   }
+
+  const bundles = await client.bundle.findMany({
+    where: { isActive: true },
+    select: { productIds: true, percent: true },
+  });
+  discountCents = Math.min(discountCents + bundleDiscountCents(lineItems, bundles), subtotalCents);
 
   const discountedSubtotalCents = subtotalCents - discountCents;
 

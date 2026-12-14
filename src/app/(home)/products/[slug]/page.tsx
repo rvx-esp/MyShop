@@ -1,3 +1,6 @@
+import { StockAlertForm } from "@/modules/engagement/product-forms";
+import { ProductQA } from "@/modules/engagement/product-qa";
+import { BundleOffers } from "@/modules/bundles/bundle-offers";
 import { VariantPicker } from "@/modules/products/components/variant-picker";
 import { RecentlyViewed } from "@/modules/products/components/recently-viewed";
 import { getEffectivePriceCents } from "@/modules/checkout/lib/totals";
@@ -174,6 +177,9 @@ export default async function ProductDetailsPage(props: PageProps) {
       totalReviews={totalReviews}
     />
       <VariantPicker productId={productFromDb.id} group={productFromDb.variantGroup} />
+      {productFromDb.stock < 1 && <StockAlertForm productId={productFromDb.id} />}
+      <BundleOffers productId={productFromDb.id} />
+      <ProductQA productId={productFromDb.id} />
       <RecentlyViewed
         current={{
           slug: productFromDb.slug,

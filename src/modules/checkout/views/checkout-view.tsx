@@ -914,7 +914,7 @@ function CheckoutContent({
                   <div className="flex justify-between text-emerald-600 font-medium animate-in slide-in-from-right-2">
                     <div className="flex items-center gap-1">
                       <Tag size={14} />
-                      <span>Discount ({quote.couponCode})</span>
+                      <span>Discount{quote.couponCode ? ` (${quote.couponCode})` : ""}</span>
                     </div>
                     <span>-{money(quote.discountCents)}</span>
                   </div>

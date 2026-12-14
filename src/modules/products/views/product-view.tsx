@@ -18,6 +18,9 @@ interface ProductViewProps {
     maxPrice?: string;
     sort?: string;
     page?: string;
+    stock?: string;
+    sale?: string;
+    rating?: string;
   };
   showFilters?: boolean;
 }
@@ -44,6 +47,19 @@ export default async function ProductView({
 
   const brands = uniqueBrands.map((b: { brand: string | null }) => b.brand as string).filter(Boolean);
 
+  const inStock = filters.stock === "in";
+  const onSale = filters.sale === "1";
+  const minRating = [1, 2, 3, 4].includes(Number(filters.rating)) ? Number(filters.rating) : 0;
+  const ratedIds = minRating
+    ? (
+        await prisma.review.groupBy({
+          by: ["productId"],
+          where: { status: "APPROVED" },
+          having: { rating: { _avg: { gte: minRating } } },
+        })
+      ).map((r) => r.productId)
+    : null;
+
   // Build Prisma query where clause
   const where: Prisma.ProductWhereInput = {
     AND: [
@@ -53,6 +69,7 @@ export default async function ProductView({
               { name: { contains: q, mode: "insensitive" } },
               { sku: { contains: q, mode: "insensitive" } },
               { description: { contains: q, mode: "insensitive" } },
+              { brand: { contains: q, mode: "insensitive" } },
             ],
           }
         : {},
@@ -75,6 +92,9 @@ export default async function ProductView({
             },
           }
         : {},
+      inStock ? { stock: { gt: 0 } } : {},
+      onSale ? { isOnSale: true, OR: [{ saleEndDate: null }, { saleEndDate: { gt: new Date() } }] } : {},
+      ratedIds ? { id: { in: ratedIds } } : {},
       { isActive: true },
       {
         OR: [{ scheduledAt: null }, { scheduledAt: { lte: new Date() } }],
@@ -106,6 +126,7 @@ export default async function ProductView({
           OR p.name ILIKE ${"%" + q + "%"}
           OR p.description ILIKE ${"%" + q + "%"}
           OR p.sku ILIKE ${"%" + q + "%"}
+          OR p.brand ILIKE ${"%" + q + "%"}
         )
         AND p."isActive" = true
         AND (p."scheduledAt" IS NULL OR p."scheduledAt" <= NOW())
@@ -113,6 +134,9 @@ export default async function ProductView({
         ${brand ? Prisma.sql`AND p.brand = ${brand}` : Prisma.empty}
         ${minPrice ? Prisma.sql`AND p.price >= ${parseFloat(minPrice)}` : Prisma.empty}
         ${maxPrice ? Prisma.sql`AND p.price <= ${parseFloat(maxPrice)}` : Prisma.empty}
+        ${inStock ? Prisma.sql`AND p.stock > 0` : Prisma.empty}
+        ${onSale ? Prisma.sql`AND p."isOnSale" = true AND (p."saleEndDate" IS NULL OR p."saleEndDate" > NOW())` : Prisma.empty}
+        ${ratedIds ? Prisma.sql`AND p.id = ANY(${ratedIds})` : Prisma.empty}
         ORDER BY similarity(p.name, ${q}) DESC
         LIMIT ${PAGE_SIZE + 1} OFFSET ${skip}
       `);
@@ -211,6 +235,19 @@ export default async function ProductView({
 
           {/* --- MAIN CONTENT: GRID --- */}
           <main className={cn("flex-1 w-full", !showFilters && "mx-auto")}>
+            {/* Plain GET form, so it works without JavaScript and keeps the other filters. */}
+            <form className="mb-6 flex flex-wrap items-center gap-3 text-sm">
+              {Object.entries(filters)
+                .filter(([k, v]) => !["stock", "sale", "rating", "page"].includes(k) && typeof v === "string" && v)
+                .map(([k, v]) => <input key={k} type="hidden" name={k} value={String(v)} />)}
+              <label className="flex items-center gap-1"><input type="checkbox" name="stock" value="in" defaultChecked={inStock} /> In stock</label>
+              <label className="flex items-center gap-1"><input type="checkbox" name="sale" value="1" defaultChecked={onSale} /> On sale</label>
+              <select name="rating" defaultValue={minRating || ""} aria-label="Minimum rating" className="rounded-lg border px-2 py-1">
+                <option value="">Any rating</option>
+                {[4, 3, 2].map((n) => <option key={n} value={n}>{n}★ and up</option>)}
+              </select>
+              <button className="rounded-lg bg-gray-900 px-4 py-1.5 font-semibold text-white">Apply</button>
+            </form>
             {/* Grid */}
             {products.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-32 px-4 bg-white rounded-[3rem] border-2 border-dashed border-gray-100 text-center animate-in zoom-in duration-500">

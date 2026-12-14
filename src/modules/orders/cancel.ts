@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { notifyBackInStock } from "@/modules/alerts/notify";
 
 /** Creates a pending refund if money may have been received for this order. */
 export async function openRefund(tx: Prisma.TransactionClient, orderId: string, note: string) {
@@ -22,8 +23,8 @@ export async function openRefund(tx: Prisma.TransactionClient, orderId: string, 
  * Cancels an order once, returning its stock and coupon use.
  * Returns false if the order was not in one of the allowed states.
  */
-export function cancelOrder(orderId: string, from: ("PENDING" | "PROCESSING" | "SHIPPED")[], note: string) {
-  return prisma.$transaction(async (tx) => {
+export async function cancelOrder(orderId: string, from: ("PENDING" | "PROCESSING" | "SHIPPED")[], note: string) {
+  const cancelled = await prisma.$transaction(async (tx) => {
     // The status condition makes a second cancel a no-op, so stock is never added twice.
     const { count } = await tx.order.updateMany({
       where: { id: orderId, status: { in: from } },
@@ -48,4 +49,6 @@ export function cancelOrder(orderId: string, from: ("PENDING" | "PROCESSING" | "
     await openRefund(tx, orderId, note);
     return true;
   });
+  if (cancelled) void notifyBackInStock();
+  return cancelled;
 }

@@ -126,6 +126,8 @@ model Product {
 
   // Variants: products sharing a group are shown as options of each other.
   lowStockAt   Int     @default(5)
+  questions    Question[]
+  stockAlerts  StockAlert[]
   cost         ProductCost?
   purchaseItems PurchaseItem[]
   variantGroup String?
@@ -565,4 +567,39 @@ model Expense {
   createdAt DateTime @default(now())
 
   @@map("expenses")
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  question  String
+  answer    String? // shown publicly only once answered
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@map("questions")
+}
+
+model StockAlert {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  email     String
+  createdAt DateTime @default(now())
+
+  @@unique([productId, email])
+  @@map("stock_alerts")
+}
+
+model Bundle {
+  id         String   @id @default(cuid())
+  name       String
+  productIds String[]
+  percent    Float
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  @@map("bundles")
 }

@@ -1,4 +1,5 @@
 import { averageCost, profit } from "../src/modules/retail/calc";
+import { bundleDiscountCents } from "../src/modules/bundles/calc";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BD_PHONE, TRX_ID, normalizePhone, escapeHtml } from "../src/lib/validation";
@@ -45,4 +46,10 @@ test("average cost and profit", () => {
   assert.equal(averageCost(10, 100, 10, 200), 150);
   assert.equal(averageCost(5, null, 10, 200), 200);
   assert.deepEqual(profit({ sales: 1000, tax: 0, refunds: 100, cost: 400, expenses: 600 }), { revenue: 900, gross: 500, net: -100 });
+});
+
+test("bundle discount needs a full set and never reuses units", () => {
+  const lines = [{ productId: "a", quantity: 2, unitPriceCents: 1000 }, { productId: "b", quantity: 1, unitPriceCents: 500 }];
+  assert.equal(bundleDiscountCents(lines, [{ productIds: ["a", "b"], percent: 10 }, { productIds: ["a", "b"], percent: 5 }]), 150);
+  assert.equal(bundleDiscountCents(lines, [{ productIds: ["a", "c"], percent: 10 }]), 0);
 });
