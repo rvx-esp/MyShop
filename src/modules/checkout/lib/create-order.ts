@@ -124,6 +124,19 @@ export async function createPaidOrRequestedOrder(
         }
       }
 
+      const sold = await tx.product.findMany({
+        where: { id: { in: totals.lineItems.map((l) => l.productId) } },
+        select: { id: true, cost: true },
+      });
+      const costOf = new Map(sold.map((p) => [p.id, p.cost?.amount]));
+      await tx.orderCost.create({
+        data: {
+          orderId: order.id,
+          amount: totals.lineItems.reduce((sum, l) => sum + (costOf.get(l.productId) ?? 0) * l.quantity, 0),
+          missing: totals.lineItems.some((l) => costOf.get(l.productId) === undefined),
+        },
+      });
+
       if (totals.couponId) {
         // Conditional redemption so a usage-limited coupon can't be
         // over-redeemed by concurrent checkouts. Raw SQL because the limit is

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { authRatelimit } from "@/lib/ratelimit";
 import { BD_PHONE, TRX_ID, normalizePhone } from "@/lib/validation";
+import { sendLowStockAlert } from "@/modules/retail/alerts";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -186,6 +187,12 @@ export async function placeOrder(
       isPaid,
       paymentIntentId: paymentIntentId ?? null,
     });
+
+    if (result.created) {
+      sendLowStockAlert(totals.lineItems.map((l) => l.productId)).catch((err) =>
+        logger.error("Low stock alert failed", err),
+      );
+    }
 
     if (result.email && result.created) {
       prisma.order

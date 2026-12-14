@@ -1,3 +1,4 @@
+import { averageCost, profit } from "../src/modules/retail/calc";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BD_PHONE, TRX_ID, normalizePhone, escapeHtml } from "../src/lib/validation";
@@ -38,4 +39,10 @@ test("unsubscribe token", () => {
   process.env.BETTER_AUTH_SECRET = "test-secret";
   assert.ok(isValidToken("a@b.co", unsubscribeToken("a@b.co")));
   assert.ok(!isValidToken("x@b.co", unsubscribeToken("a@b.co")));
+});
+
+test("average cost and profit", () => {
+  assert.equal(averageCost(10, 100, 10, 200), 150);
+  assert.equal(averageCost(5, null, 10, 200), 200);
+  assert.deepEqual(profit({ sales: 1000, tax: 0, refunds: 100, cost: 400, expenses: 600 }), { revenue: 900, gross: 500, net: -100 });
 });

@@ -125,6 +125,9 @@ model Product {
   specs Json? @default("{}")
 
   // Variants: products sharing a group are shown as options of each other.
+  lowStockAt   Int     @default(5)
+  cost         ProductCost?
+  purchaseItems PurchaseItem[]
   variantGroup String?
   variantLabel String?
 
@@ -237,6 +240,7 @@ model Order {
 
   returnRequest ReturnRequest?
   refund        Refund?
+  cost          OrderCost?
 
   coupon   Coupon? @relation(fields: [couponId], references: [id])
   couponId String?
@@ -495,4 +499,70 @@ model Refund {
   updatedAt DateTime @updatedAt
 
   @@map("refunds")
+}
+
+// Costs live in their own tables so they are never sent to shoppers with a product or order.
+model ProductCost {
+  productId String  @id
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  amount    Float
+
+  @@map("product_costs")
+}
+
+model OrderCost {
+  orderId String  @id
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount  Float
+  missing Boolean @default(false) // at least one item had no cost price
+
+  @@map("order_costs")
+}
+
+model Supplier {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  phone     String     @default("")
+  address   String     @default("")
+  createdAt DateTime   @default(now())
+  purchases Purchase[]
+
+  @@map("suppliers")
+}
+
+model Purchase {
+  id         String         @id @default(cuid())
+  supplierId String
+  supplier   Supplier       @relation(fields: [supplierId], references: [id])
+  invoiceNo  String         @default("")
+  total      Float
+  paid       Float          @default(0)
+  date       DateTime
+  createdAt  DateTime       @default(now())
+  items      PurchaseItem[]
+
+  @@map("purchases")
+}
+
+model PurchaseItem {
+  id         String   @id @default(cuid())
+  purchaseId String
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+  quantity   Int
+  unitCost   Float
+
+  @@map("purchase_items")
+}
+
+model Expense {
+  id        String   @id @default(cuid())
+  category  String
+  amount    Float
+  note      String   @default("")
+  date      DateTime
+  createdAt DateTime @default(now())
+
+  @@map("expenses")
 }

@@ -103,3 +103,9 @@ export async function sendNewsletter(subscribers: string[], subject: string, mes
   }
   return sent;
 }
+
+export async function sendStaffEmail(subject: string, text: string) {
+  const to = process.env.SUPPORT_INBOX;
+  if (!to) return false;
+  return deliver({ from: FROM.support(), to, subject, html: `<p style="white-space:pre-wrap">${escapeHtml(text)}</p>` });
+}

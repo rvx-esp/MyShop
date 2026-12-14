@@ -1118,15 +1118,13 @@ export async function getTopSellingProducts(take: number = 2) {
 /**
  * Fetch products with stock below threshold (default 5)
  */
-export async function getLowStockProducts(threshold: number = 5) {
+export async function getLowStockProducts() {
   try {
     await requireRole(["SUPER_ADMIN", "MANAGER"]);
 
     return await prisma.product.findMany({
       where: {
-        stock: {
-          lt: threshold,
-        },
+        stock: { lte: prisma.product.fields.lowStockAt },
         isActive: true,
       },
       include: {

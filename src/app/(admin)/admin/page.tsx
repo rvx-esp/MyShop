@@ -74,7 +74,7 @@ export default async function AdminDashboardPage() {
       include: { category: true },
     }),
     userRole === "SUPER_ADMIN" ? getRevenueAnalytics() : Promise.resolve([]),
-    getLowStockProducts(5),
+    getLowStockProducts(),
   ]);
 
   const revenue = totalRevenue._sum.totalAmount ?? 0;
@@ -192,7 +192,7 @@ export default async function AdminDashboardPage() {
                 Low Inventory Warning
               </h4>
               <p className="text-amber-700 dark:text-amber-400 text-xs mt-0.5">
-                <strong>{lowStockProducts.length}</strong> product(s) have less than 5 units left in stock!
+                <strong>{lowStockProducts.length}</strong> product(s) are at or below their stock alert level.
               </p>
             </div>
           </div>

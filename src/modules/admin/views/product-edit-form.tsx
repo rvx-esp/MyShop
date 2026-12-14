@@ -1080,6 +1080,7 @@ export default function ProductEditForm({
                       switchType: watchedValues.switchType || null,
                       variantGroup: null,
                       variantLabel: null,
+                      lowStockAt: 5,
                       isActive: watchedValues.isActive ?? true,
                       scheduledAt: watchedValues.scheduledAt ? new Date(watchedValues.scheduledAt) : null,
                       specs: (watchedValues.specs || {}) as Record<string, string | number | boolean | null>,
