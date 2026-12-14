@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { authRatelimit } from "@/lib/ratelimit";
 import { BD_PHONE, TRX_ID, normalizePhone } from "@/lib/validation";
+import { isValidDistrict } from "@/lib/bd-districts";
 import { sendLowStockAlert } from "@/modules/retail/alerts";
 import { COOKIE, parseAttribution } from "@/modules/analytics/attribution";
 import { cookies } from "next/headers";
@@ -36,7 +37,7 @@ interface PlaceOrderFormData {
   fullName: string;
   phone: string;
   address: string;
-  email?: string | null;
+  district: string;
 }
 
 const placeOrderSchema = z.object({
@@ -46,7 +47,7 @@ const placeOrderSchema = z.object({
     .transform(normalizePhone)
     .pipe(z.string().regex(BD_PHONE, "Valid Bangladeshi mobile number required")),
   address: z.string().min(10),
-  email: z.string().email("Valid email is required"),
+  district: z.string().refine(isValidDistrict, "Please select your district"),
 });
 
 const cartItemsSchema = z
@@ -105,7 +106,6 @@ export async function placeOrder(
   paymentMethod: PaymentMethodInput,
   paymentIntentId?: string,
   couponCode?: string,
-  shippingZoneId?: string,
   transactionId?: string,
 ) {
   try {
@@ -133,7 +133,7 @@ export async function placeOrder(
     const totals = await computeOrderTotals({
       items: validatedCartItems,
       couponCode,
-      shippingZoneId,
+      district: validatedForm.district,
       userId: user?.id ?? null,
     });
 
@@ -179,8 +179,11 @@ export async function placeOrder(
       customer: {
         name: validatedForm.fullName,
         phone: validatedForm.phone,
-        address: validatedForm.address,
-        email: validatedForm.email || null,
+        // District is kept in the address text so no DB migration is needed.
+        address: `${validatedForm.address}, ${validatedForm.district}`,
+        // No email field at checkout: logged-in customers still get the invoice
+        // on their account email, guests simply get none.
+        email: user?.email ?? null,
       },
       userId: user?.id ?? null,
       totals,
@@ -243,6 +246,7 @@ export async function saveCheckoutAddress(data: {
   fullName: string;
   phone: string;
   address: string;
+  district?: string;
 }) {
   try {
     const session = await auth.api.getSession({
@@ -262,7 +266,7 @@ export async function saveCheckoutAddress(data: {
         name: data.fullName,
         phone: data.phone,
         street: data.address,
-        city: "-",
+        city: data.district || "-",
         zip: "-",
         country: "Bangladesh",
         isDefault: count === 0,
@@ -276,4 +280,3 @@ export async function saveCheckoutAddress(data: {
     return { success: false, error: "Failed to save address" };
   }
 }
-
