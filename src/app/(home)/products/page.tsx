@@ -3,6 +3,12 @@ import React from "react";
 
 export const revalidate = 60;
 
+export const metadata = {
+  title: "All Products",
+  description: "Browse esports accessories and gadgets at GamzKit.",
+  alternates: { canonical: "/products" },
+};
+
 export default async function page({
   searchParams,
 }: {

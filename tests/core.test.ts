@@ -1,6 +1,7 @@
 import { averageCost, profit } from "../src/modules/retail/calc";
 import { bundleDiscountCents } from "../src/modules/bundles/calc";
 import { parseAttribution, roi } from "../src/modules/analytics/attribution";
+import { jsonLd, productSchema } from "../src/lib/seo";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BD_PHONE, TRX_ID, normalizePhone, escapeHtml } from "../src/lib/validation";
@@ -60,4 +61,13 @@ test("attribution cookie and marketing ROI", () => {
   assert.equal(parseAttribution("%E0%A4%A"), null);
   assert.deepEqual(roi({ revenue: 3000, cost: 1000, spend: 1000 }), { roas: 3, percent: 100 });
   assert.equal(roi({ revenue: 1, cost: 0, spend: 0 }), null);
+});
+
+test("product structured data", () => {
+  const base = { name: "</script>", slug: "x", description: "d", images: [], sku: null, brand: null, price: 150, stock: 0, rating: null, reviews: 0 };
+  const data = productSchema(base);
+  assert.equal(data.offers.priceCurrency, "BDT");
+  assert.ok(data.offers.availability.endsWith("OutOfStock"));
+  assert.ok(!("aggregateRating" in data));
+  assert.ok(!jsonLd(data).includes("</script>"));
 });

@@ -126,6 +126,9 @@ model Product {
 
   // Variants: products sharing a group are shown as options of each other.
   lowStockAt   Int     @default(5)
+  seoTitle       String?
+  seoDescription String?
+  seoKeyword     String?
   questions    Question[]
   stockAlerts  StockAlert[]
   cost         ProductCost?
@@ -290,6 +293,7 @@ model Category {
 
   seoTitle       String?
   seoDescription String?
+  seoKeyword     String?
 
   products Product[] 
 

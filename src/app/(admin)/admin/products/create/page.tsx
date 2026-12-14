@@ -1178,6 +1178,7 @@ export default function CreateProductPage() {
                             isFeatured: false,
                             seoTitle: null,
                             seoDescription: null,
+ seoKeyword: null,
                             createdAt: new Date(),
                             updatedAt: new Date(),
                           },

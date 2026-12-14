@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@/modules/analytics/google-analytics";
 import { AnalyticsTracker } from "@/modules/analytics/tracker";
 import { Footer } from "@/components/layout/footer";
 import Navbar, { NavbarSkeleton } from "@/components/layout/navbar";
@@ -71,6 +72,7 @@ export default async function RootLayout({
         </Suspense>
         <Footer />
         <AnalyticsTracker />
+        <GoogleAnalytics />
       </div>
     </NuqsAdapter>
   );

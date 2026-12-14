@@ -7,7 +7,8 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sale & Deals",
-  description: "Shop our best deals on keyboards, mice, headsets and more. Limited time offers on premium gaming gear.",
+  description: "Deals on esports accessories and gadgets at GamzKit.",
+  alternates: { canonical: "/sale" },
 };
 
 export default async function SalePage() {

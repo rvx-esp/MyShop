@@ -20,6 +20,7 @@ import {
   Mail,
   Star,
   MessageSquare,
+  Search,
   BarChart3,
   HelpCircle,
   Gift,
@@ -188,6 +189,12 @@ const sidebarGroups: {
         title: "Analytics",
         href: "/admin/analytics",
         icon: BarChart3,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "SEO",
+        href: "/admin/seo",
+        icon: Search,
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {

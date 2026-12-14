@@ -37,7 +37,7 @@ export function RecentlyViewed({ current }: { current?: Item }) {
         {items.map((i) => (
           <Link key={i.slug} href={`/products/${i.slug}`} className="w-40 shrink-0 rounded-xl border border-gray-100 p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {i.image && <img src={i.image} alt="" className="h-28 w-full object-contain" />}
+            {i.image && <img src={i.image} alt={i.name} className="h-28 w-full object-contain" />}
             <p className="mt-2 line-clamp-2 text-sm font-medium">{i.name}</p>
             <p className="text-sm font-bold">{formatPrice(i.price)}</p>
           </Link>

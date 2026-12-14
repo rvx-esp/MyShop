@@ -83,7 +83,7 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2 className="text-xl font-extrabold text-gray-900">Analytics</h2>
-            <p>We use a random identifier stored in your browser and a 30-day cookie to count visits and learn which advertisement led to an order. If you order, it is linked to that order. We do not share it with advertisers.</p>
+            <p>We use a random identifier stored in your browser and a 30-day cookie to count visits and learn which advertisement led to an order. If you order, it is linked to that order. We do not share it with advertisers. We may also use Google Analytics, which sets its own cookies and receives visit data.</p>
           </section>
 
         </div>

@@ -1,3 +1,4 @@
+import { jsonLd, productSchema } from "@/lib/seo";
 import { StockAlertForm } from "@/modules/engagement/product-forms";
 import { ProductQA } from "@/modules/engagement/product-qa";
 import { BundleOffers } from "@/modules/bundles/bundle-offers";
@@ -50,7 +51,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       isActive: true,
       OR: [{ scheduledAt: null }, { scheduledAt: { lte: now } }],
     },
-    select: { name: true, description: true },
+    select: { name: true, description: true, image: true, seoTitle: true, seoDescription: true },
   });
 
   if (!product) {
@@ -62,15 +63,15 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const safeName =
     product.name.length > 45 ? `${product.name.slice(0, 42)}...` : product.name;
 
+  const title = product.seoTitle || safeName;
+  const description =
+    product.seoDescription || product.description?.substring(0, 160) || `Buy ${product.name} at GamzKit.`;
+
   return {
-    title: safeName,
-    description:
-      product.description?.substring(0, 160) || `Buy ${product.name} at GamzKit.`,
-    openGraph: {
-      title: product.name,
-      description: product.description?.substring(0, 160),
-      type: "website",
-    },
+    title,
+    description,
+    alternates: { canonical: `/products/${slug}` },
+    openGraph: { title, description, type: "website", url: `/products/${slug}` },
   };
 }
 
@@ -168,8 +169,33 @@ export default async function ProductDetailsPage(props: PageProps) {
     specs: (p.specs as Record<string, string | number | boolean | null>) || {},
   }));
 
+  const rating = await prisma.review.aggregate({
+    where: { productId: productFromDb.id, status: "APPROVED" },
+    _avg: { rating: true },
+    _count: true,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            productSchema({
+              name: productFromDb.name,
+              slug: productFromDb.slug,
+              description: productFromDb.seoDescription || productFromDb.description || productFromDb.name,
+              images: [productFromDb.image, ...(productFromDb.images ?? [])].filter((x): x is string => !!x),
+              sku: productFromDb.sku,
+              brand: productFromDb.brand,
+              price: getEffectivePriceCents(productFromDb, now) / 100,
+              stock: productFromDb.stock,
+              rating: rating._avg.rating,
+              reviews: rating._count,
+            }),
+          ),
+        }}
+      />
     <ProductDetailsView
       product={transformedProduct}
       relatedProducts={transformedRelatedProducts}

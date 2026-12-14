@@ -64,9 +64,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       prisma.product.findMany({
         where: { isActive: true },
         select: { slug: true, updatedAt: true },
-        take: 500,
+        take: 5000,
       }),
       prisma.category.findMany({
+        where: { isActive: true },
         select: { slug: true, updatedAt: true },
         take: 100,
       }),
@@ -80,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
-      url: `${baseUrl}/products?category=${encodeURIComponent(category.slug)}`,
+      url: `${baseUrl}/${encodeURIComponent(category.slug)}`,
       lastModified: category.updatedAt,
       changeFrequency: "weekly",
       priority: 0.7,
