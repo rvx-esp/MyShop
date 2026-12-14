@@ -24,7 +24,6 @@ import {
   ShieldCheck,
   User,
   Phone,
-  Mail,
   ShoppingCart,
   Tag,
   X,
@@ -34,6 +33,7 @@ import {
 import { cn, formatPrice } from "@/lib/utils";
 import CheckoutSkeleton from "../components/checkout-skeleton";
 import { placeOrder, validateCoupon, saveCheckoutAddress } from "../actions";
+import { BD_DISTRICTS, isValidDistrict, getDeliveryCharge } from "@/lib/bd-districts";
 import { getUserAddresses } from "@/modules/account/address-actions";
 
 const checkoutSchema = z.object({
@@ -41,17 +41,11 @@ const checkoutSchema = z.object({
   phone: z
     .string()
     .regex(/^(\+?88[\s-]?)?01[3-9]\d{2}[\s-]?\d{6}$/, "Valid Bangladeshi mobile number required"),
-  email: z.string().email("Valid email is required"),
+  district: z.string().refine(isValidDistrict, "Please select your district"),
   address: z.string().min(10, "Full shipping address is required"),
 });
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
-
-interface ShippingZone {
-  id: string;
-  name: string;
-  charge: number;
-}
 
 interface AppliedCoupon {
   id: string;
@@ -88,21 +82,9 @@ export default function CheckoutForm() {
 
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "stripe" | "bkash" | "nagad">("cod");
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
-  const [selectedZoneId, setSelectedZoneId] = useState<string>("");
-  const [zones, setZones] = useState<ShippingZone[]>([]);
+  const [district, setDistrict] = useState<string>("");
   const [quote, setQuote] = useState<Quote | null>(null);
   const [intentRetry, setIntentRetry] = useState(0);
-
-  useEffect(() => {
-    fetch("/api/checkout-settings")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.zones) setZones(data.zones);
-      })
-      .catch(() => {
-        /* zone list is optional — the server falls back to flat-rate shipping */
-      });
-  }, []);
 
   const orderPayload = cart.items.map((item) => ({
     id: item.id,
@@ -128,7 +110,7 @@ export default function CheckoutForm() {
       body: JSON.stringify({
         items: JSON.parse(cartKey),
         couponCode: appliedCoupon?.code,
-        shippingZoneId: selectedZoneId || undefined,
+        district: district || undefined,
       }),
     })
       .then(async (res) => {
@@ -151,7 +133,7 @@ export default function CheckoutForm() {
     return () => {
       cancelled = true;
     };
-  }, [cartKey, appliedCoupon, selectedZoneId, cart.items.length]);
+  }, [cartKey, appliedCoupon, district, cart.items.length]);
 
   // Only card payments need an intent, and its amount must track the quote.
   useEffect(() => {
@@ -166,7 +148,7 @@ export default function CheckoutForm() {
       body: JSON.stringify({
         items: JSON.parse(cartKey),
         couponCode: appliedCoupon?.code,
-        shippingZoneId: selectedZoneId || undefined,
+        district: district || undefined,
         paymentIntentId: paymentIntentId ?? undefined,
       }),
     })
@@ -190,7 +172,7 @@ export default function CheckoutForm() {
     // paymentIntentId is intentionally omitted: it's an output of this effect,
     // and including it would loop. intentRetry forces a manual retry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cartKey, appliedCoupon, selectedZoneId, paymentMethod, cart.items.length, intentRetry]);
+  }, [cartKey, appliedCoupon, district, paymentMethod, cart.items.length, intentRetry]);
 
   if (isSuccess) {
     return <CheckoutSkeleton />;
@@ -230,9 +212,8 @@ export default function CheckoutForm() {
     setPaymentMethod,
     appliedCoupon,
     setAppliedCoupon,
-    zones,
-    selectedZoneId,
-    setSelectedZoneId,
+    district,
+    setDistrict,
     quote,
     paymentIntentId,
     intentError,
@@ -271,9 +252,8 @@ interface CheckoutContentProps {
   setPaymentMethod: (method: "cod" | "stripe" | "bkash" | "nagad") => void;
   appliedCoupon: AppliedCoupon | null;
   setAppliedCoupon: (coupon: AppliedCoupon | null) => void;
-  zones: ShippingZone[];
-  selectedZoneId: string;
-  setSelectedZoneId: (id: string) => void;
+  district: string;
+  setDistrict: (district: string) => void;
   quote: Quote;
   paymentIntentId: string | null;
   intentError: string | null;
@@ -287,9 +267,8 @@ function CheckoutContent({
   setPaymentMethod,
   appliedCoupon,
   setAppliedCoupon,
-  zones,
-  selectedZoneId,
-  setSelectedZoneId,
+  district,
+  setDistrict,
   quote,
   paymentIntentId,
   intentError,
@@ -343,7 +322,7 @@ function CheckoutContent({
       fullName: "",
       phone: "",
       address: "",
-      email: "",
+      district,
     },
     mode: "onChange",
   });
@@ -352,9 +331,6 @@ function CheckoutContent({
     if (session?.user) {
       if (!form.getValues("fullName")) {
         form.setValue("fullName", session.user.name || "");
-      }
-      if (!form.getValues("email")) {
-        form.setValue("email", session.user.email || "");
       }
 
       getUserAddresses()
@@ -366,13 +342,18 @@ function CheckoutContent({
                 form.setValue("phone", defaultAddr.phone);
               }
               if (!form.getValues("address") && defaultAddr.street) {
+                const savedCity = defaultAddr.city ?? "";
+                const cityIsDistrict = isValidDistrict(savedCity);
                 const parts = [
                   defaultAddr.street,
-                  defaultAddr.city,
+                  cityIsDistrict || savedCity === "-" ? null : defaultAddr.city,
                   defaultAddr.state,
                   defaultAddr.zip,
-                ].filter(Boolean);
+                ].filter((p) => p && p !== "-");
                 form.setValue("address", parts.join(", "));
+              }
+              if (!form.getValues("district") && isValidDistrict(defaultAddr.city ?? "")) {
+                form.setValue("district", defaultAddr.city as string, { shouldValidate: true });
               }
             }
           }
@@ -380,6 +361,11 @@ function CheckoutContent({
         .catch(() => {});
     }
   }, [session, form]);
+
+  const watchedDistrict = form.watch("district");
+  useEffect(() => {
+    setDistrict(watchedDistrict ?? "");
+  }, [watchedDistrict, setDistrict]);
 
   const onInvalid = (errors: FieldErrors<CheckoutFormValues>) => {
     const errorKeys = Object.keys(errors) as (keyof CheckoutFormValues)[];
@@ -403,6 +389,7 @@ function CheckoutContent({
           fullName: data.fullName,
           phone: data.phone,
           address: data.address,
+          district: data.district,
         }).catch(() => {});
       }
 
@@ -420,7 +407,6 @@ function CheckoutContent({
           paymentMethod,
           undefined,
           appliedCoupon?.code,
-          selectedZoneId,
           trxId
         );
 
@@ -451,8 +437,7 @@ function CheckoutContent({
             cart.items,
             "stripe",
             paymentIntent.id,
-            appliedCoupon?.code,
-            selectedZoneId
+            appliedCoupon?.code
           );
 
           if (result.success) {
@@ -568,48 +553,44 @@ function CheckoutContent({
                 </div>
                 <div className="relative">
                   <label
-                    htmlFor="checkout-email"
+                    htmlFor="checkout-district"
                     className="text-sm font-medium text-gray-700 mb-1.5 block"
                   >
-                    Email Address
+                    District
                   </label>
-                  <div className="relative">
-                    <Mail
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                      size={18}
-                    />
-                    <input
-                      id="checkout-email"
-                      {...form.register("email")}
-                      type="email"
-                      autoComplete="email"
-                      aria-invalid={Boolean(form.formState.errors.email)}
-                      aria-describedby={cn(
-                        form.formState.errors.email && "checkout-email-error",
-                        !session && "checkout-email-hint"
-                      ) || undefined}
-                      className={cn(
-                        "w-full rounded-xl border-gray-200 border bg-gray-50/30 pl-11 pr-4 py-3 text-sm outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all",
-                        form.formState.errors.email && "border-red-500"
-                      )}
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                  {form.formState.errors.email && (
+                  <select
+                    id="checkout-district"
+                    {...form.register("district")}
+                    aria-invalid={Boolean(form.formState.errors.district)}
+                    aria-describedby={
+                      form.formState.errors.district ? "checkout-district-error" : undefined
+                    }
+                    className={cn(
+                      "w-full rounded-xl border-gray-200 border bg-gray-50/30 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all cursor-pointer",
+                      form.formState.errors.district && "border-red-500"
+                    )}
+                  >
+                    <option value="">Select your district</option>
+                    {[...BD_DISTRICTS]
+                      .sort((x, y) => x.localeCompare(y))
+                      .map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                  </select>
+                  {form.formState.errors.district && (
                     <p
-                      id="checkout-email-error"
+                      id="checkout-district-error"
                       role="alert"
                       className="mt-1.5 text-xs font-medium text-red-600"
                     >
-                      {form.formState.errors.email.message}
+                      {form.formState.errors.district.message}
                     </p>
                   )}
-                  {!session && (
-                    <p
-                      id="checkout-email-hint"
-                      className="mt-1.5 text-[10px] text-gray-500 font-medium"
-                    >
-                      Guest checkout. We&apos;ll use this to send your order confirmation.
+                  {isValidDistrict(watchedDistrict ?? "") && (
+                    <p className="mt-1.5 text-[11px] text-gray-500 font-medium">
+                      Delivery charge: {formatPrice(getDeliveryCharge(watchedDistrict))}
                     </p>
                   )}
                 </div>
@@ -658,29 +639,6 @@ function CheckoutContent({
                       </span>
                     </label>
                   )}
-                </div>
-
-                {/* Shipping Zone Selection */}
-                <div className="relative">
-                  <label
-                    htmlFor="checkout-zone"
-                    className="text-sm font-medium text-gray-700 mb-1.5 block"
-                  >
-                    Shipping Zone
-                  </label>
-                  <select
-                    id="checkout-zone"
-                    value={selectedZoneId}
-                    onChange={(e) => setSelectedZoneId(e.target.value)}
-                    className="w-full rounded-xl border-gray-200 border bg-gray-50/30 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 transition-all cursor-pointer"
-                  >
-                    <option value="">Select Shipping Zone (Default)</option>
-                    {zones.map((zone) => (
-                      <option key={zone.id} value={zone.id}>
-                        {zone.name} ({formatPrice(zone.charge)})
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
             </div>
@@ -766,7 +724,7 @@ function CheckoutContent({
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900">Online Payment</h3>
-                    <p className="text-sm text-gray-500">Cards / Stripe</p>
+                    <p className="text-sm text-gray-500">Cards / Mobile Banking</p>
                   </div>
                 </label>
 
