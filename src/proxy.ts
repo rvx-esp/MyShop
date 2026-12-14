@@ -1,5 +1,9 @@
 import { auth } from "@/lib/auth";
-import { ratelimit, authRatelimit } from "@/lib/ratelimit";
+import {
+  ratelimit,
+  authRatelimit,
+  isRatelimitConfigured,
+} from "@/lib/ratelimit";
 import { logger } from "@/lib/logger";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -35,8 +39,8 @@ export async function proxy(request: NextRequest) {
     return res;
   };
 
-  // ✅ Rate Limiting (scoped to API routes)
-  if (pathname.startsWith("/api")) {
+  // ✅ Rate Limiting (scoped to API routes, skipped when Upstash is not configured)
+  if (pathname.startsWith("/api") && isRatelimitConfigured()) {
     const identifier =
       request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
 

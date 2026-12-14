@@ -182,7 +182,7 @@ const ProductCard = memo(({ data }: ProductCardProps) => {
   };
 
   return (
-    <div className="group relative bg-transparent overflow-hidden flex flex-col h-full">
+    <div className="group relative bg-white border border-gray-200 hover:border-gray-400 rounded-xl p-2 sm:p-3 overflow-hidden flex flex-col h-full transition-colors duration-200">
       <QuickViewModal 
         isOpen={isQuickViewOpen} 
         onClose={() => setIsQuickViewOpen(false)} 
@@ -193,7 +193,7 @@ const ProductCard = memo(({ data }: ProductCardProps) => {
       <div 
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative aspect-square bg-[#fafafc] rounded-2xl sm:rounded-3xl overflow-hidden p-1 sm:p-1.5 flex items-center justify-center"
+        className="relative aspect-square bg-[#fafafc] rounded-lg sm:rounded-xl overflow-hidden p-1 sm:p-1.5 flex items-center justify-center"
       >
         <Link href={`/products/${data.slug}`} className="relative block w-full h-full">
           {currentImage ? (

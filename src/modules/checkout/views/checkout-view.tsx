@@ -243,20 +243,26 @@ export default function CheckoutForm() {
     },
   };
 
-  // Elements can only mount once a client secret exists, so card payments
-  // render inside the provider and COD renders without it.
-  if (paymentMethod === "stripe" && clientSecret) {
-    return (
-      <Elements
-        options={{ clientSecret, appearance: { theme: "stripe" as const } }}
-        stripe={stripePromise}
-      >
-        <CheckoutContent {...shared} />
-      </Elements>
-    );
-  }
+  // CheckoutContent calls useStripe()/useElements(), which throw when there is
+  // no <Elements> ancestor. So the provider must ALWAYS be mounted (COD, bKash
+  // and Nagad included); the clientSecret is only passed for card payments.
+  // The key remounts Elements when the secret changes, since Stripe does not
+  // allow a clientSecret to be swapped on a live provider.
+  const stripeSecret = paymentMethod === "stripe" && clientSecret ? clientSecret : "";
 
-  return <CheckoutContent {...shared} />;
+  return (
+    <Elements
+      key={stripeSecret || "no-secret"}
+      stripe={stripePromise}
+      options={
+        stripeSecret
+          ? { clientSecret: stripeSecret, appearance: { theme: "stripe" as const } }
+          : undefined
+      }
+    >
+      <CheckoutContent {...shared} />
+    </Elements>
+  );
 }
 
 interface CheckoutContentProps {

@@ -7,6 +7,12 @@ let _redis: Redis | null = null;
 let _ratelimit: Ratelimit | null = null;
 let _authRatelimit: Ratelimit | null = null;
 
+export function isRatelimitConfigured(): boolean {
+  return Boolean(
+    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
+  );
+}
+
 export function getRedis(): Redis {
   if (_redis) return _redis;
   const url = process.env.UPSTASH_REDIS_REST_URL;
