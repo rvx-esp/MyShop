@@ -1,15 +1,17 @@
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredReservations } from "@/lib/reservations";
 import { bundleDiscountCents } from "@/modules/bundles/calc";
+import { getDeliveryCharge } from "@/lib/bd-districts";
 import type { Prisma } from "@prisma/client";
 
+// The cart advertises free shipping above 1000 tk. Set to Infinity to switch it off.
 export const FREE_SHIPPING_THRESHOLD_CENTS = 100_000;
-export const DEFAULT_SHIPPING_CENTS = 6_000;
 
 export interface TotalsInput {
   items: { id: string; quantity: number }[];
   couponCode?: string | null;
-  shippingZoneId?: string | null;
+  /** One of the 64 districts. Inside Dhaka = 60 tk, everywhere else = 100 tk. */
+  district?: string | null;
   userId?: string | null;
 }
 
@@ -69,7 +71,7 @@ export async function computeOrderTotals(
   client: Prisma.TransactionClient = prisma,
   now: Date = new Date(),
 ): Promise<OrderTotals> {
-  const { items, couponCode, shippingZoneId, userId } = input;
+  const { items, couponCode, district, userId } = input;
 
   if (items.length === 0) {
     throw new TotalsError("Cart is empty");
@@ -87,7 +89,7 @@ export async function computeOrderTotals(
 
   await releaseExpiredReservations(client, uniqueProductIds, now);
 
-  const [products, shippingZone, settings, userReservations] = await Promise.all([
+  const [products, settings, userReservations] = await Promise.all([
     client.product.findMany({
       where: { id: { in: uniqueProductIds } },
       select: {
@@ -102,9 +104,6 @@ export async function computeOrderTotals(
         saleEndDate: true,
       },
     }),
-    shippingZoneId
-      ? client.shippingZone.findUnique({ where: { id: shippingZoneId } })
-      : Promise.resolve(null),
     client.siteSettings.findUnique({ where: { id: "general" } }),
     userId
       ? client.stockReservation.findMany({
@@ -192,11 +191,13 @@ export async function computeOrderTotals(
 
   const discountedSubtotalCents = subtotalCents - discountCents;
 
-  const shippingCents = shippingZone
-    ? Math.round(shippingZone.charge * 100)
-    : discountedSubtotalCents > FREE_SHIPPING_THRESHOLD_CENTS
+  // Delivery charge is decided by district (see src/lib/bd-districts.ts):
+  // inside Dhaka 60 tk, outside Dhaka 100 tk. Until a district is chosen we
+  // quote the outside-Dhaka rate.
+  const shippingCents =
+    discountedSubtotalCents > FREE_SHIPPING_THRESHOLD_CENTS
       ? 0
-      : DEFAULT_SHIPPING_CENTS;
+      : Math.round(getDeliveryCharge(district ?? "") * 100);
 
   const taxRate = settings?.taxRate ?? 0;
   const taxCents = Math.round(discountedSubtotalCents * (taxRate / 100));
