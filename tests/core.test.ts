@@ -1,5 +1,6 @@
 import { averageCost, profit } from "../src/modules/retail/calc";
 import { bundleDiscountCents } from "../src/modules/bundles/calc";
+import { parseAttribution, roi } from "../src/modules/analytics/attribution";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BD_PHONE, TRX_ID, normalizePhone, escapeHtml } from "../src/lib/validation";
@@ -52,4 +53,11 @@ test("bundle discount needs a full set and never reuses units", () => {
   const lines = [{ productId: "a", quantity: 2, unitPriceCents: 1000 }, { productId: "b", quantity: 1, unitPriceCents: 500 }];
   assert.equal(bundleDiscountCents(lines, [{ productIds: ["a", "b"], percent: 10 }, { productIds: ["a", "b"], percent: 5 }]), 150);
   assert.equal(bundleDiscountCents(lines, [{ productIds: ["a", "c"], percent: 10 }]), 0);
+});
+
+test("attribution cookie and marketing ROI", () => {
+  assert.deepEqual(parseAttribution("abc%7CFacebook%7Cwinter"), { visitorId: "abc", source: "facebook", campaign: "winter" });
+  assert.equal(parseAttribution("%E0%A4%A"), null);
+  assert.deepEqual(roi({ revenue: 3000, cost: 1000, spend: 1000 }), { roas: 3, percent: 100 });
+  assert.equal(roi({ revenue: 1, cost: 0, spend: 0 }), null);
 });

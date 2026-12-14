@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { toast } from "sonner";
+import { track } from "@/modules/analytics/track";
 
 export interface CartItem {
   id: string;
@@ -33,6 +34,8 @@ export const useCart = create<CartStore>()(
           toast.error("This product is out of stock!");
           return;
         }
+
+        track("cart");
 
         const currentItems = get().items;
         const existingItem = currentItems.find((item) => item.id === data.id);

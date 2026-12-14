@@ -243,6 +243,7 @@ model Order {
   returnRequest ReturnRequest?
   refund        Refund?
   cost          OrderCost?
+  attribution   OrderAttribution?
 
   coupon   Coupon? @relation(fields: [couponId], references: [id])
   couponId String?
@@ -602,4 +603,39 @@ model Bundle {
   createdAt  DateTime @default(now())
 
   @@map("bundles")
+}
+
+// Anonymous funnel events: one row per browser, step and day.
+model VisitEvent {
+  id        String   @id @default(cuid())
+  visitorId String
+  type      String // visit, product, cart, checkout
+  day       String // YYYY-MM-DD, Asia/Dhaka
+  source    String   @default("direct")
+  campaign  String   @default("")
+  createdAt DateTime @default(now())
+
+  @@unique([visitorId, type, day])
+  @@index([createdAt])
+  @@map("visit_events")
+}
+
+model OrderAttribution {
+  orderId   String @id
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  visitorId String
+  source    String @default("direct")
+  campaign  String @default("")
+
+  @@map("order_attributions")
+}
+
+model CampaignSpend {
+  id        String   @id @default(cuid())
+  campaign  String
+  amount    Float
+  date      DateTime
+  createdAt DateTime @default(now())
+
+  @@map("campaign_spend")
 }

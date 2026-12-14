@@ -20,6 +20,7 @@ import {
   Mail,
   Star,
   MessageSquare,
+  BarChart3,
   HelpCircle,
   Gift,
   AlertTriangle,
@@ -181,6 +182,12 @@ const sidebarGroups: {
         title: "Q&A / Alerts",
         href: "/admin/questions",
         icon: HelpCircle,
+        roles: ["SUPER_ADMIN", "MANAGER"],
+      },
+      {
+        title: "Analytics",
+        href: "/admin/analytics",
+        icon: BarChart3,
         roles: ["SUPER_ADMIN", "MANAGER"],
       },
       {

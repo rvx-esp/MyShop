@@ -81,6 +81,10 @@ export default function PrivacyPage() {
               You have full control over your data. You may request to review, edit, or delete your account data at any time by accessing your Account Settings or contacting our support team at <span className="font-bold text-gray-900">privacy@gamzkit.com</span>.
             </p>
           </section>
+          <section>
+            <h2 className="text-xl font-extrabold text-gray-900">Analytics</h2>
+            <p>We use a random identifier stored in your browser and a 30-day cookie to count visits and learn which advertisement led to an order. If you order, it is linked to that order. We do not share it with advertisers.</p>
+          </section>
 
         </div>
       </div>

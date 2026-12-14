@@ -5,6 +5,8 @@ import { auth } from "@/lib/auth";
 import { authRatelimit } from "@/lib/ratelimit";
 import { BD_PHONE, TRX_ID, normalizePhone } from "@/lib/validation";
 import { sendLowStockAlert } from "@/modules/retail/alerts";
+import { COOKIE, parseAttribution } from "@/modules/analytics/attribution";
+import { cookies } from "next/headers";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { randomBytes } from "crypto";
@@ -189,6 +191,17 @@ export async function placeOrder(
     });
 
     if (result.created) {
+      // Remember which campaign led to this order. Never fail the order over it.
+      try {
+        const who = parseAttribution((await cookies()).get(COOKIE)?.value);
+        if (who) {
+          const order = await prisma.order.findUnique({ where: { orderNumber: result.orderNumber }, select: { id: true } });
+          if (order) await prisma.orderAttribution.create({ data: { orderId: order.id, ...who } });
+        }
+      } catch (err) {
+        logger.error("Attribution failed", err);
+      }
+
       sendLowStockAlert(totals.lineItems.map((l) => l.productId)).catch((err) =>
         logger.error("Low stock alert failed", err),
       );

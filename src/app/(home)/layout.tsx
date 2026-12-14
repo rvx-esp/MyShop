@@ -1,3 +1,4 @@
+import { AnalyticsTracker } from "@/modules/analytics/tracker";
 import { Footer } from "@/components/layout/footer";
 import Navbar, { NavbarSkeleton } from "@/components/layout/navbar";
 import TopAnnouncement from "@/components/layout/top-announcement";
@@ -69,6 +70,7 @@ export default async function RootLayout({
           {children}
         </Suspense>
         <Footer />
+        <AnalyticsTracker />
       </div>
     </NuqsAdapter>
   );
